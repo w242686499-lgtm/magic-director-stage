@@ -2762,7 +2762,7 @@
     /* 顶部非阻塞极简快捷键抽屉 (#shortcutsDrawer · Tab 分类 + 同类合并三栏表) */
     .shortcuts-drawer {
       position:fixed;
-      top:52px;
+      top:78px;
       left:50%;
       transform:translateX(-50%);
       width:min(760px, calc(100vw - 24px));
@@ -3923,21 +3923,18 @@
 
       <!-- 1. 工程 -->
       <div class="top-menu-wrap" data-menubar-item="project">
-        <button class="top-menu-btn" data-menu-target="menuOpen" title="工程文件、场次镜头、切换摄影机、导入与帮助">工程 <span class="menu-caret">▾</span></button>
-        <div class="top-dropdown" id="menuOpen" style="width:236px;">
-          <button class="menu-row-item" id="btnTopNewBlankScene" title="清空当前舞台并创建空白工程">
-            <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-              <span>新建工程</span>
-            </span>
-          </button>
-          <button class="menu-row-item" id="btnOpenProjectFileTop" title="从本地打开工程 JSON 文件">
+        <button class="top-menu-btn" data-menu-target="menuOpen" title="工程文件、场次镜头与导入导出">工程 <span class="menu-caret">▾</span></button>
+        <div class="top-dropdown" id="menuOpen" style="width:228px;">
+          <!-- 场次与镜头（点击打开 Finder 文件夹风格浏览器） -->
+          <button class="menu-row-item" id="btnOpenScenesShotsFolder" title="打开场次与镜头文件夹浏览器（单击选中、双击进入场次或切换镜头）">
             <span class="menu-row-left">
               <svg class="menu-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span>打开工程…</span>
+              <span>场次与镜头…</span>
             </span>
-            <span class="menu-shortcut">⌘O</span>
           </button>
+
+          <div class="menu-divider"></div>
+
           <button class="menu-row-item" id="btnSaveCurrentShot" title="保存当前场次与镜头修改">
             <span class="menu-row-left">
               <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -3945,17 +3942,11 @@
             </span>
             <span class="menu-shortcut">⌘S</span>
           </button>
-          <button class="menu-row-item" id="btnToggleAutoSave" title="开启或关闭自动保存（每 1 分钟自动将改动静默保存到工程库）">
-            <span class="menu-row-left">
-              <span class="menu-check" id="autoSaveMenuCheck" style="width:16px;display:inline-flex;align-items:center;justify-content:center;color:#4ADE80;font-weight:700;">✓</span>
-              <span>自动保存</span>
-            </span>
-            <span class="menu-shortcut" id="autoSaveMenuState" style="color:#4ADE80;">开</span>
-          </button>
+
           <!-- 另存为 -->
           <div class="cascade-item" id="openMenuSaveParent" title="另存为新镜头、新场次或指定场次">
             <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4z"/><circle cx="12" cy="14" r="3"/></svg>
+              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               <span>另存为</span>
             </span>
             <span class="menu-sub-arrow">▸</span>
@@ -3973,58 +3964,16 @@
               </div>
             </div>
           </div>
-          <button class="menu-row-item" id="btnExportCurrentSceneJson" title="单独导出当前场次（含本场全部镜头）JSON 文件 (.json)">
+
+          <button class="menu-row-item" id="btnToggleAutoSave" title="开启或关闭自动保存（每 1 分钟自动将改动静默保存到工程库）">
             <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span>导出单一场景</span>
+              <span class="menu-check" id="autoSaveMenuCheck" style="width:16px;display:inline-flex;align-items:center;justify-content:center;color:#4ADE80;font-weight:700;">✓</span>
+              <span>自动保存</span>
             </span>
-            <span class="menu-shortcut">.json</span>
+            <span class="menu-shortcut" id="autoSaveMenuState" style="color:#4ADE80;font-weight:600;">开</span>
           </button>
 
           <div class="menu-divider"></div>
-
-          <!-- 场次与镜头（点击打开 Finder 文件夹风格浏览器） -->
-          <button class="menu-row-item" id="btnOpenScenesShotsFolder" title="打开场次与镜头文件夹浏览器（单击选中、双击进入场次或切换镜头）">
-            <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span>场次与镜头…</span>
-            </span>
-          </button>
-          <div style="display:none;">
-            <div id="openSceneListL1"></div>
-            <div id="btnNewBlankSceneInSave"></div>
-            <div id="btnMenuNewShotInCurrentScene"></div>
-            <div id="btnMenuDuplicateCurrentShot"></div>
-          </div>
-
-          <!-- 修改画幅比 -->
-          <div class="cascade-item" id="editAspectRatioParent" title="切换当前镜头与导出视频的画幅比例">
-            <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 9h2v2H7zM15 13h2v2h-2z"/></svg>
-              <span>修改画幅比</span>
-            </span>
-            <span style="display:inline-flex;align-items:center;gap:4px;">
-              <span id="editAspectCurrentLabel" style="font-size:10.5px;color:#9CA6B4;font-family:monospace;">2.39:1</span>
-              <span class="menu-sub-arrow">▸</span>
-            </span>
-            <div class="cascade-sub-panel" id="editAspectRatioSub" style="width:206px;">
-              <div class="cascade-item menu-aspect-item" data-menu-aspect="2.39:1" title="切换为 2.39:1 电影宽银幕">
-                <span class="menu-row-left"><span class="menu-check">✓</span><span>2.39:1 宽银幕</span></span>
-              </div>
-              <div class="cascade-item menu-aspect-item" data-menu-aspect="16:9" title="切换为 16:9 标准横屏">
-                <span class="menu-row-left"><span class="menu-check"></span><span>16:9 横屏</span></span>
-              </div>
-              <div class="cascade-item menu-aspect-item" data-menu-aspect="9:16" title="切换为 9:16 竖屏">
-                <span class="menu-row-left"><span class="menu-check"></span><span>9:16 竖屏</span></span>
-              </div>
-              <div class="cascade-item menu-aspect-item" data-menu-aspect="4:3" title="切换为 4:3 经典画幅">
-                <span class="menu-row-left"><span class="menu-check"></span><span>4:3 经典</span></span>
-              </div>
-              <div class="cascade-item menu-aspect-item" data-menu-aspect="1:1" title="切换为 1:1 方画幅">
-                <span class="menu-row-left"><span class="menu-check"></span><span>1:1 方画幅</span></span>
-              </div>
-            </div>
-          </div>
 
           <!-- 导入 -->
           <div class="cascade-item" id="menuImportParent" title="导入工程 JSON、参考视频或已支持的场景格式">
@@ -4051,42 +4000,48 @@
             </div>
           </div>
 
-          <!-- 切换摄影机（当前场次多机位快速切换） -->
-          <div class="cascade-item" id="menuProjectSwitchCamParent" title="在当前场次的不同摄影机机位间切换（自动保存当前机位改动）">
+          <button class="menu-row-item" id="btnExportCurrentSceneJson" title="单独导出当前场次（含本场全部镜头）JSON 文件 (.json)">
             <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-              <span>切换摄影机</span>
+              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>导出单一场景…</span>
             </span>
-            <span style="display:inline-flex;align-items:center;gap:4px;">
-              <span id="menuProjectCamCountLabel" style="font-size:10.5px;color:#9CA6B4;font-family:monospace;">机位 1/1</span>
-              <span class="menu-sub-arrow">▸</span>
-            </span>
-            <div class="cascade-sub-panel" id="menuProjectSwitchCamSub" style="width:248px;"></div>
-          </div>
+          </button>
 
           <div class="menu-divider"></div>
 
-          <!-- 帮助 -->
-          <div class="cascade-item" id="menuHelpParent" title="查看快捷键、操作说明与版本信息">
+          <button class="menu-row-item" id="btnTopNewBlankScene" title="清空当前舞台并创建空白工程">
             <span class="menu-row-left">
-              <svg class="menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>帮助</span>
+              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              <span>新建工程</span>
             </span>
-            <span class="menu-sub-arrow">▸</span>
-            <div class="cascade-sub-panel" id="menuHelpSub" style="width:200px;">
-              <div class="cascade-item" id="btnOpenShortcuts" title="查看全部键盘快捷键一览">
-                <span class="menu-row-left"><svg class="menu-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="8" y1="16" x2="16" y2="16"/></svg><span>快捷键</span></span>
-                <span class="menu-shortcut">`</span>
-              </div>
-              <div class="cascade-item" id="btnOpenManualModal" title="查看模式、视口与时间轴操作说明">
-                <span class="menu-row-left"><svg class="menu-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>操作说明</span></span>
-              </div>
-              <div class="cascade-item" id="btnOpenAboutModal" title="关于 Director Stage">
-                <span class="menu-row-left"><svg class="menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>关于</span></span>
-              </div>
-            </div>
-          </div>
-          <button id="btnNewSceneFromOpen" style="display:none;"></button>
+          </button>
+
+          <button class="menu-row-item" id="btnOpenProjectFileTop" title="从本地打开工程 JSON 文件">
+            <span class="menu-row-left">
+              <svg class="menu-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>打开工程…</span>
+            </span>
+            <span class="menu-shortcut">⌘O</span>
+          </button>
+        </div>
+
+        <!-- 工程菜单精简后保留隐藏兼容节点，避免已有内部同步钩子报错 -->
+        <div style="display:none;" id="menuProjectLegacyHiddenCompat">
+          <div id="openSceneListL1"></div>
+          <div id="btnNewBlankSceneInSave"></div>
+          <div id="btnMenuNewShotInCurrentScene"></div>
+          <div id="btnMenuDuplicateCurrentShot"></div>
+          <div id="editAspectRatioParent"></div>
+          <span id="editAspectCurrentLabel">2.39:1</span>
+          <div id="editAspectRatioSub"></div>
+          <div id="menuProjectSwitchCamParent"></div>
+          <span id="menuProjectCamCountLabel">机位 1/1</span>
+          <div id="menuProjectSwitchCamSub"></div>
+          <div id="menuHelpParent"></div>
+          <div id="btnOpenShortcuts"></div>
+          <div id="btnOpenManualModal"></div>
+          <div id="btnOpenAboutModal"></div>
+          <button id="btnNewSceneFromOpen"></button>
         </div>
       </div>
 
@@ -5962,7 +5917,6 @@
         <button type="button" class="sc-tab-item active" data-sc-tab="camera" role="tab" aria-selected="true">视图与摄影机</button>
         <button type="button" class="sc-tab-item" data-sc-tab="common" role="tab" aria-selected="false">常用</button>
         <button type="button" class="sc-tab-item" data-sc-tab="object" role="tab" aria-selected="false">对象</button>
-        <button type="button" class="sc-tab-item" data-sc-tab="animation" role="tab" aria-selected="false">动画</button>
       </div>
     </div>
     <div class="sc-drawer-body shortcuts-drawer-body" id="shortcutsDrawerBody"></div>
@@ -6946,6 +6900,20 @@
       return Number(yaw.toFixed(2));
     }
 
+    // 当角色未倾斜时沿用全圆 Y 偏航防 XYZ ±180°翻转；存在真实 3D 俯仰/横滚时完整保留 XYZ 三轴旋转
+    function resolveCharacterWorldEulerDegJS(mat, decRot, refYaw = null) {
+      const qW = new THREE.Quaternion();
+      mat.decompose(new THREE.Vector3(), qW, new THREE.Vector3());
+      const eYXZ = new THREE.Euler().setFromQuaternion(qW, "YXZ");
+      const tiltDeg = Math.hypot(THREE.MathUtils.radToDeg(eYXZ.x), THREE.MathUtils.radToDeg(eYXZ.z));
+      if (tiltDeg < 0.05) {
+        return [0, extractHorizontalYawDegJS(mat, refYaw), 0];
+      }
+      return Array.isArray(decRot) && decRot.length >= 3
+        ? [...decRot]
+        : _roundArr3([THREE.MathUtils.radToDeg(eYXZ.x), THREE.MathUtils.radToDeg(eYXZ.y), THREE.MathUtils.radToDeg(eYXZ.z)], 4);
+    }
+
     function composeLayoutRefMatrixJS(lr) {
       if (!lr || typeof lr !== "object") return new THREE.Matrix4();
       const pos = lr.pos || [0, 0, 0];
@@ -7021,9 +6989,12 @@
         if (hasKfs && typeof evalCharacterMotionPosRotJS === "function") {
           const ev = evalCharacterMotionPosRotJS(obj, t, sceneArg);
           if (ev) {
+            const evRot = Array.isArray(ev.rot) && ev.rot.length >= 3
+              ? _arr3(ev.rot, obj.rot || [0, 0, 0])
+              : [Number(obj.base_rot?.[0] ?? obj.rot?.[0] ?? 0), Number(ev.rotY ?? (obj.rot?.[1] || 0)), Number(obj.base_rot?.[2] ?? obj.rot?.[2] ?? 0)];
             return {
               pos: _arr3(ev.pos, obj.pos || [0, 0, 0]),
-              rot: [Number(obj.rot?.[0] || 0), Number(ev.rotY ?? (obj.rot?.[1] || 0)), Number(obj.rot?.[2] || 0)],
+              rot: evRot,
               scale: [...sc],
               size: [...sc],
               hasKfs: true,
@@ -7032,7 +7003,7 @@
         }
         return {
           pos: _arr3(obj.base_pos || obj.pos, [0, 0, 0]),
-          rot: _arr3(obj.rot, [0, Number(obj.base_rot_y ?? 0), 0]),
+          rot: _arr3(obj.base_rot || obj.rot, [0, Number(obj.base_rot_y ?? 0), 0]),
           scale: [...sc],
           size: [...sc],
           hasKfs: false,
@@ -7164,8 +7135,8 @@
       const mComposed = mPrefix.clone().multiply(mLocal);
       const dec = decomposeTRSMatrixJS(mComposed);
       if (obj.type === "character") {
-        const yawW = extractHorizontalYawDegJS(mComposed, lRot[1]);
-        return { pos: dec.pos, rot: [0, yawW, 0], rotY: yawW, scale: dec.scale, prefixMatrix: mPrefix };
+        const chRot = resolveCharacterWorldEulerDegJS(mComposed, dec.rot, lRot[1]);
+        return { pos: dec.pos, rot: chRot, rotY: chRot[1], scale: dec.scale, prefixMatrix: mPrefix };
       }
       return { pos: dec.pos, rot: dec.rot, rotY: Number(dec.rot[1] || 0), scale: dec.scale, prefixMatrix: mPrefix };
     }
@@ -7212,7 +7183,7 @@
       const mWorld = mPrefix.clone().multiply(mLocal);
       const dec = decomposeTRSMatrixJS(mWorld);
       const worldRot = obj?.type === "character"
-        ? [0, extractHorizontalYawDegJS(mWorld, local.rot[1]), 0]
+        ? resolveCharacterWorldEulerDegJS(mWorld, dec.rot, local.rot[1])
         : dec.rot;
       const worldSize = isSceneGroupObj(obj) || obj?.type === "character"
         ? dec.scale
@@ -7355,7 +7326,7 @@
       const mWorld = mPrefix.clone().multiply(mLocal);
       const dec = decomposeTRSMatrixJS(mWorld);
       const worldRot = obj?.type === "character"
-        ? [0, extractHorizontalYawDegJS(mWorld, local.rot[1]), 0]
+        ? resolveCharacterWorldEulerDegJS(mWorld, dec.rot, local.rot[1])
         : dec.rot;
       const worldSize = isSceneGroupObj(obj) || obj?.type === "character"
         ? dec.scale
@@ -7686,6 +7657,7 @@
         }
         if (!hasAnim) {
           obj.base_pos = [...obj.pos];
+          obj.base_rot = [...obj.rot];
           obj.base_rot_y = obj.rot[1];
         }
         if (allowScale) {
@@ -7753,6 +7725,9 @@
           );
           mesh.scale.set(ws.scale[0], ws.scale[1], ws.scale[2]);
           mesh.updateMatrixWorld(true);
+          if (typeof positionCharacterNameBadgeAboveWorldHead === "function") {
+            positionCharacterNameBadgeAboveWorldHead(mesh);
+          }
         }
         return;
       }
@@ -11734,7 +11709,9 @@
         const dPos = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]);
         const u0 = samples[j - 1].look_dir, u1 = samples[j].look_dir;
         const dotU = Math.max(-1.0, Math.min(1.0, u0[0] * u1[0] + u0[1] * u1[1] + u0[2] * u1[2]));
-        const dRot = Math.acos(dotU) * (180.0 / Math.PI);
+        const dLook = Math.acos(dotU) * (180.0 / Math.PI);
+        const dRoll = Math.abs(Number(samples[j].roll_deg || 0) - Number(samples[j - 1].roll_deg || 0));
+        const dRot = Math.hypot(dLook, dRoll);
         const dZoom = Math.abs(samples[j].focal_mm_exact - samples[j - 1].focal_mm_exact);
         s_pos.push(s_pos[s_pos.length - 1] + dPos);
         s_rot.push(s_rot[s_rot.length - 1] + dRot);
@@ -12184,7 +12161,19 @@
 
       const cuspStopTimes = [];
       if (modeCfg !== "manual" && preset !== "manual") {
-        const chanCusps = [...((arcTable.cusps && arcTable.cusps[channel]) || [])]
+        let rawCusps = (arcTable.cusps && arcTable.cusps[channel]) || [];
+        if (channel === "gen" && arcTable.cusps) {
+          const merged = [...(arcTable.cusps.pos || []), ...(arcTable.cusps.rot || [])]
+            .map((c) => Number(c))
+            .sort((a, b) => a - b);
+          rawCusps = [];
+          for (const c of merged) {
+            if (rawCusps.length === 0 || Math.abs(c - rawCusps[rawCusps.length - 1]) > 0.04) {
+              rawCusps.push(c);
+            }
+          }
+        }
+        const chanCusps = [...rawCusps]
           .map((c) => Number(c))
           .sort((a, b) => a - b);
         for (const tauC of chanCusps) {
@@ -12492,6 +12481,20 @@
       return [dur, 0.0, solvedChan.total_length];
     }
 
+    function shouldUseGenLinkedMasterJS(arcTable, solvedPos) {
+      if (!arcTable || !solvedPos) return false;
+      if (arcTable.total_pos <= 0.02) return false;
+      const ivs = solvedPos.intervals || [];
+      for (const iv of ivs) {
+        const dsPos = Number(iv.delta_s || 0);
+        const dsRot = Math.abs(evalArcAtTauJS(arcTable, "rot", iv.tau_b) - evalArcAtTauJS(arcTable, "rot", iv.tau_a));
+        const dsZoom = Math.abs(evalArcAtTauJS(arcTable, "zoom", iv.tau_b) - evalArcAtTauJS(arcTable, "zoom", iv.tau_a));
+        const weightedAngZoom = 0.02 * dsRot + 0.01 * dsZoom;
+        if (weightedAngZoom > Math.max(0.15, 2.5 * dsPos) || (dsPos <= 0.02 && (dsRot >= 2.0 || dsZoom >= 2.0))) return true;
+      }
+      return false;
+    }
+
     function getSolvedCameraSpeedBundleJS(scene) {
       const rigNorm = normalizeCameraRigConfigJS(scene?.camera_rig);
       const sig = JSON.stringify({
@@ -12518,6 +12521,8 @@
       const solvedPos = solveCameraSpeedCurveChannelJS(arcTable, curveCfg, "pos");
       const solvedRot = solveCameraSpeedCurveChannelJS(arcTable, curveCfg, "rot");
       const solvedZoom = solveCameraSpeedCurveChannelJS(arcTable, curveCfg, "zoom");
+      const useGenMaster = linked && shouldUseGenLinkedMasterJS(arcTable, solvedPos);
+      const solvedGen = useGenMaster ? solveCameraSpeedCurveChannelJS(arcTable, curveCfg, "gen") : null;
 
       // 检查解联动且未锁构图时关键构图点处各通道是否脱节
       const unlinkedConflicts = [];
@@ -12545,9 +12550,11 @@
       const bundle = {
         arc_table: arcTable,
         linked,
+        use_gen_master: useGenMaster,
         pos: solvedPos,
         rot: solvedRot,
         zoom: solvedZoom,
+        gen: solvedGen,
         unlinked_conflicts: unlinkedConflicts,
       };
       _speedCurveSolveCacheMapJS.set(sig, bundle);
@@ -12567,7 +12574,9 @@
       const arcTable = bundle.arc_table;
       if (bundle.linked) {
         let tauShared = Math.max(0.0, Math.min(arcTable.duration, Number(t) || 0.0));
-        if (arcTable.total_pos > 1e-5) {
+        if (bundle.use_gen_master && bundle.gen) {
+          [tauShared] = evalChannelTauAndSpeedJS(arcTable, bundle.gen, t, true);
+        } else if (arcTable.total_pos > 0.02 || (arcTable.total_pos > 1e-5 && arcTable.total_rot <= 0.5 && arcTable.total_zoom <= 0.5)) {
           [tauShared] = evalChannelTauAndSpeedJS(arcTable, bundle.pos, t, true);
         } else if (arcTable.total_rot > 1e-4) {
           [tauShared] = evalChannelTauAndSpeedJS(arcTable, bundle.rot, t, true);
@@ -13555,6 +13564,11 @@
       activePane = targetPane;
       if (targetPane === "right") {
         timelineFocusActive = false;
+        if (activeTimelineTrackId !== "__camera__") {
+          activeTimelineTrackId = "__camera__";
+          if (typeof renderTimelineUI === "function") renderTimelineUI();
+          if (typeof updateMotionSpeedAndInterpUI === "function") updateMotionSpeedAndInterpUI();
+        }
       }
 
       workPaneDom.classList.toggle("active-left", activePane === "left");
@@ -14200,27 +14214,27 @@
       mesh.scale.set(radius, len, radius);
     }
 
-    // 创建角色头顶悬浮名牌：[ | 人物 1 ]（深灰底 #20242B + 左侧角色同色竖条 + 浅色字 #E7EBF0，始终保留角色名称）
+    // 创建角色头顶悬浮名牌：[ | 人物 1 ]（半透明深灰底 + 左侧角色同色竖条 + 浅色字 #E7EBF0，缩小且开启深度测试避免遮挡人物）
     function drawCharacterBadgeCanvas(cvs, nameText = "人物 1", accentColorHex = "#D98178", isSelected = false) {
       const ctx = cvs.getContext("2d");
       ctx.clearRect(0, 0, cvs.width, cvs.height);
 
-      // 深灰卡片底板 (#20242B) + 细边框 (#353C46，选中时蓝边 #5B9DFF)
-      ctx.fillStyle = "#20242B";
+      // 半透明深灰卡片底板 + 细边框（选中时蓝边 #5B9DFF）
+      ctx.fillStyle = isSelected ? "rgba(32, 39, 52, 0.84)" : "rgba(28, 32, 39, 0.74)";
       ctx.beginPath();
-      ctx.roundRect(10, 10, 300, 64, 6);
+      ctx.roundRect(10, 10, 300, 64, 8);
       ctx.fill();
 
-      ctx.strokeStyle = isSelected ? "#5B9DFF" : "#353C46";
+      ctx.strokeStyle = isSelected ? "rgba(91, 157, 255, 0.92)" : "rgba(255, 255, 255, 0.16)";
       ctx.lineWidth = isSelected ? 3 : 2;
       ctx.beginPath();
-      ctx.roundRect(10, 10, 300, 64, 6);
+      ctx.roundRect(10, 10, 300, 64, 8);
       ctx.stroke();
 
       // 左侧垂直身份色条 (与角色身份色严格一致)
       ctx.fillStyle = accentColorHex || "#D98178";
       ctx.beginPath();
-      ctx.roundRect(10, 10, 10, 64, [6, 0, 0, 6]);
+      ctx.roundRect(10, 10, 10, 64, [8, 0, 0, 8]);
       ctx.fill();
 
       // 居中浅色角色名称 (#E7EBF0)，始终保留
@@ -14242,11 +14256,12 @@
       const mat = new THREE.SpriteMaterial({
         map: tex,
         transparent: true,
-        depthTest: false,
+        depthTest: true,
+        depthWrite: false,
       });
       const sprite = new THREE.Sprite(mat);
-      sprite.scale.set(0.82, 0.215, 1);
-      sprite.renderOrder = 28;
+      sprite.scale.set(0.44, 0.115, 1);
+      sprite.renderOrder = 10;
       // 名称标签已有独立的屏幕矩形精确检测 (findCharacterBadgeHit)，禁用 Three.js Sprite 默认宽大包围盒射线拾取以免抢夺后方物体点击
       sprite.raycast = () => {};
       sprite.userData = { badgeCanvas: cvs, badgeTex: tex, badgeName: nameText, badgeColor: accentColorHex, badgeSelected: false };
@@ -14513,6 +14528,18 @@
       return group;
     }
 
+    function positionCharacterNameBadgeAboveWorldHead(group) {
+      const ud = group?.userData;
+      const sprite = ud?.nameBadgeSprite;
+      if (!sprite) return;
+      const anchorLocal = ud._headAnchorLocal ? ud._headAnchorLocal.clone() : new THREE.Vector3(0, 1.66, 0);
+      group.updateMatrixWorld(true);
+      const worldHead = anchorLocal.applyMatrix4(group.matrixWorld);
+      worldHead.y += 0.56;
+      const localPos = group.worldToLocal(worldHead);
+      sprite.position.copy(localPos);
+    }
+
     function updateCharacterVisuals(group, charObj) {
       const hidden = isObjectHidden(charObj) || isGroupOrAncestorHiddenJS(charObj) || charObj._kfVisible === false;
       group.visible = !hidden;
@@ -14531,6 +14558,7 @@
         );
         group.scale.set(ws.scale[0], ws.scale[1], ws.scale[2]);
         group.updateMatrixWorld(true);
+        positionCharacterNameBadgeAboveWorldHead(group);
         const effChar = { ...charObj, pos: ws.pos, rot: ws.rot, scale: ws.scale, _worldResolved: true };
         return solveMannequinIK(effChar);
       }
@@ -14543,6 +14571,7 @@
       );
       group.scale.set(...getCharScaleXYZ(charObj));
       group.updateMatrixWorld(true);
+      positionCharacterNameBadgeAboveWorldHead(group);
       return solveMannequinIK(charObj);
     }
 
@@ -14696,6 +14725,9 @@
       }
       if (ud.nameBadgeSprite) {
         ud.nameBadgeSprite.visible = !isOfflineExporting && (mode !== "pose_only");
+        ud._headAnchorLocal = (isPawn && ud.pawnHeadGroup)
+          ? ud.pawnHeadGroup.position.clone()
+          : J.head_center.clone();
         ud.nameBadgeSprite.position.copy(headTopPos);
         const bud = ud.nameBadgeSprite.userData;
         const curName = charObj.name || "人物";
@@ -16633,8 +16665,8 @@
         return;
       }
 
-      // 单选复合建筑并点中内部子部件时挂载至子部件网格
-      if (rawIds.length === 1 && selObj.type === "group" && selectedPartId) {
+      // 单选复合建筑并点中内部子部件时挂载至子部件网格（已绑定到人物的手持组合道具始终整体移动，不拆子部件）
+      if (rawIds.length === 1 && selObj.type === "group" && selectedPartId && !(typeof isPropBoundToCharacter === "function" && isPropBoundToCharacter(selObj))) {
         if (activeTransformTool !== "none") {
           const subPartMesh = partMeshMap.get(`${selObj.id}::${selectedPartId}`);
           if (subPartMesh) {
@@ -17621,15 +17653,21 @@
     function _resolveCharacterKeyframableLocalPoseJS(charObj, t = currentTime) {
       let savePos = [...(charObj?.pos || [0, 0, 0])];
       let saveRotY = Number(((charObj?.rot || [0, 0, 0])[1] || 0).toFixed(2));
+      let saveRot = [
+        Number(((charObj?.rot || [0, 0, 0])[0] || 0).toFixed(2)),
+        saveRotY,
+        Number(((charObj?.rot || [0, 0, 0])[2] || 0).toFixed(2)),
+      ];
       if (isMountedVehicleRiderJS(charObj)) {
         const isWorldPosNow = _mountedWorldCacheWeakMap.has(charObj) || Math.abs(savePos[0]) >= 1.6 || Math.abs(savePos[2]) >= 2.2;
         if (isWorldPosNow) {
           const conv = convertWorldToMountedCabinLocalJS(charObj, savePos, saveRotY, t);
           if (conv.localPos) savePos = conv.localPos;
           if (conv.localRotY !== null && conv.localRotY !== undefined) saveRotY = Number(conv.localRotY.toFixed(2));
+          saveRot = [0, saveRotY, 0];
         }
       }
-      return { savePos, saveRotY };
+      return { savePos, saveRotY, saveRot };
     }
 
     // 在当前整数帧写入或更新角色关键帧（供 B. 当前帧策略或自动录帧使用，不重复入栈 Undo）
@@ -17648,13 +17686,21 @@
             saveRotY: Number((explicitLocalPose.rotY ?? 0).toFixed(2)),
           }
         : _resolveCharacterKeyframableLocalPoseJS(charObj, t);
+      const saveRot3 = Array.isArray(explicitLocalPose?.rot) && explicitLocalPose.rot.length >= 3
+        ? explicitLocalPose.rot.map((v) => Number(Number(v || 0).toFixed(2)))
+        : [
+            Number(Number(charObj?.rot?.[0] || 0).toFixed(2)),
+            Number(Number(saveRotY || 0).toFixed(2)),
+            Number(Number(charObj?.rot?.[2] || 0).toFixed(2)),
+          ];
       const ipPos = document.getElementById("selInterpPos")?.value || "continuous";
       const ipRot = document.getElementById("selInterpRot")?.value || "continuous";
       const ipPose = document.getElementById("selInterpPose")?.value || "continuous";
       const existing = charObj.keyframes.find((k) => Math.abs(k.t - t) <= (0.55 / fps));
       if (existing) {
         existing.pos = [...savePos];
-        existing.rot_y = saveRotY;
+        existing.rot = [...saveRot3];
+        existing.rot_y = saveRot3[1];
         existing.look_at = [...(charObj.targets?.head_target || [0, 1.56, 0.7])];
         existing.targets = JSON.parse(JSON.stringify(charObj.targets || FALLBACK_STANDING_TARGETS));
         existing.torso_twist = clampTorsoTwist(charObj.torso_twist);
@@ -17662,7 +17708,8 @@
         charObj.keyframes.push({
           t,
           pos: [...savePos],
-          rot_y: saveRotY,
+          rot: [...saveRot3],
+          rot_y: saveRot3[1],
           look_at: [...(charObj.targets?.head_target || [0, 1.56, 0.7])],
           targets: JSON.parse(JSON.stringify(charObj.targets || FALLBACK_STANDING_TARGETS)),
           torso_twist: clampTorsoTwist(charObj.torso_twist),
@@ -17673,6 +17720,7 @@
         });
         charObj.keyframes.sort((a, b) => a.t - b.t);
       }
+      delete charObj._editedAtTime;
       if (typeof invalidateCameraSpeedCurveCache === "function") invalidateCameraSpeedCurveCache();
       if (typeof rescheduleConstantSpeedPathTimes === "function" && charObj.motion_protection?.mode === "constant_speed") {
         rescheduleConstantSpeedPathTimes(sceneData, charObj.id, { source: "path_edit" });
@@ -17724,7 +17772,16 @@
         }
       }
       const targetPos = Array.isArray(newPos) && newPos.length === 3 ? newPos : prevPos;
-      const targetRotY = (newRotY !== null && newRotY !== undefined && Number.isFinite(Number(newRotY))) ? Number(newRotY) : prevRotY;
+      const curRx = Number(startSnap?.origRot?.[0] ?? selObj.rot?.[0] ?? selObj.base_rot?.[0] ?? 0);
+      const curRz = Number(startSnap?.origRot?.[2] ?? selObj.rot?.[2] ?? selObj.base_rot?.[2] ?? 0);
+      const targetRotArr = Array.isArray(newRotY) && newRotY.length >= 3
+        ? [Number(newRotY[0] || 0), Number(newRotY[1] || 0), Number(newRotY[2] || 0)]
+        : [
+            curRx,
+            (newRotY !== null && newRotY !== undefined && Number.isFinite(Number(newRotY))) ? Number(newRotY) : prevRotY,
+            curRz,
+          ];
+      const targetRotY = targetRotArr[1];
       const dx = targetPos[0] - prevPos[0];
       const dy = targetPos[1] - prevPos[1];
       const dz = targetPos[2] - prevPos[2];
@@ -17746,17 +17803,22 @@
         }
       } else {
         selObj.pos = [...targetPos];
-        selObj.rot = [0, Number(targetRotY.toFixed(1)), 0];
+        selObj.rot = [
+          Number(targetRotArr[0].toFixed(3)),
+          Number(targetRotArr[1].toFixed(3)),
+          Number(targetRotArr[2].toFixed(3)),
+        ];
       }
 
       if (effectivePolicy === "base_only") {
         // A. 修改基础位置：只改基础状态，不改已有关键帧
         selObj.base_pos = [...targetPos];
-        selObj.base_rot_y = Number(targetRotY.toFixed(1));
+        selObj.base_rot = [...selObj.rot];
+        selObj.base_rot_y = Number(targetRotY.toFixed(2));
         selObj._baseEditedAtTime = currentTime;
       } else if (effectivePolicy === "current_frame") {
         // B. 修改当前帧：在当前整数帧新增或更新关键帧
-        upsertCharacterKeyframeAtCurrentFrameSilent(selObj, { pos: targetPos, rotY: targetRotY });
+        upsertCharacterKeyframeAtCurrentFrameSilent(selObj, { pos: targetPos, rot: selObj.rot, rotY: targetRotY });
       } else if (effectivePolicy === "shift_all") {
         // C. 平移整段动作：同一位移应用到基础位置、全部位置关键帧及相关世界空间路径/锁脚控制点，保留内部动作节奏；局部 IK targets 不重复位移
         const baseOrig = startSnap ? startSnap.basePos : (selObj.base_pos || prevPos);
@@ -17765,7 +17827,15 @@
           Number((baseOrig[1] + dy).toFixed(3)),
           Number((baseOrig[2] + dz).toFixed(3)),
         ];
-        selObj.base_rot_y = Number(((startSnap ? startSnap.baseRotY : prevRotY) + dRotY).toFixed(1));
+        const baseRotOrigArr = Array.isArray(startSnap?.origBaseRot) && startSnap.origBaseRot.length >= 3
+          ? startSnap.origBaseRot
+          : (Array.isArray(selObj.base_rot) && selObj.base_rot.length >= 3 ? selObj.base_rot : [curRx, startSnap ? startSnap.baseRotY : prevRotY, curRz]);
+        selObj.base_rot = [
+          Number(Number(baseRotOrigArr[0] || 0).toFixed(3)),
+          Number(((startSnap ? startSnap.baseRotY : prevRotY) + dRotY).toFixed(2)),
+          Number(Number(baseRotOrigArr[2] || 0).toFixed(3)),
+        ];
+        selObj.base_rot_y = selObj.base_rot[1];
         if (hasKfs) {
           const origKfs = startSnap ? startSnap.keyframes : selObj.keyframes;
           selObj.keyframes.forEach((kf, idx) => {
@@ -17777,7 +17847,11 @@
               Number((op[2] + dz).toFixed(3)),
             ];
             const orot = okf.rot_y !== undefined ? Number(okf.rot_y) : 0;
-            kf.rot_y = Number((orot + dRotY).toFixed(1));
+            const nextKfRy = Number((orot + dRotY).toFixed(2));
+            kf.rot_y = nextKfRy;
+            if (Array.isArray(okf.rot) && okf.rot.length >= 3) {
+              kf.rot = [Number(okf.rot[0] || 0), nextKfRy, Number(okf.rot[2] || 0)];
+            }
           });
         }
         if (Array.isArray(sceneData.constraints)) {
@@ -17828,6 +17902,18 @@
           if (gm && Array.isArray(obj.group_base_size)) gm.userData.baseSize = [...obj.group_base_size];
         }
         const worldStart = evaluateObjectWorldStateJS(obj, currentTime);
+        if (typeof isPropBoundToCharacter === "function" && isPropBoundToCharacter(obj, currentTime)) {
+          const boundMesh = meshMap.get(obj.id);
+          if (boundMesh) {
+            boundMesh.updateMatrixWorld(true);
+            const bp = new THREE.Vector3();
+            const bq = new THREE.Quaternion();
+            const bs = new THREE.Vector3();
+            boundMesh.matrixWorld.decompose(bp, bq, bs);
+            worldStart.pos = [bp.x, bp.y, bp.z];
+            worldStart.matrix = new THREE.Matrix4().compose(bp, bq, new THREE.Vector3(1, 1, 1));
+          }
+        }
         return {
           id: rid,
           obj,
@@ -17838,7 +17924,10 @@
           origSize: _arr3(obj.size, [1, 1, 1]),
           origScaleProp: Array.isArray(obj.scale) ? [...obj.scale] : obj.scale,
           origBasePos: Array.isArray(obj.base_pos) ? [...obj.base_pos] : null,
+          origBaseRot: Array.isArray(obj.base_rot) ? [...obj.base_rot] : null,
           origBaseRotY: obj.base_rot_y,
+          origEditedAtTime: obj._editedAtTime,
+          origBaseEditedAtTime: obj._baseEditedAtTime,
           origLayoutRef: obj.layout_ref ? JSON.parse(JSON.stringify(obj.layout_ref)) : null,
           origKeyframes: JSON.parse(JSON.stringify(obj.keyframes || [])),
         };
@@ -17977,16 +18066,20 @@
       const finishedBatchRoots = batchDragStartState ? [...batchDragStartState.rootIds] : [];
       if (hadDrag) {
         const selObj = sceneData?.objects?.find((o) => o.id === selectedObjId);
-        // 仅在【自动录帧】显式开启时自动给非人物物体写入当前帧关键帧；静态布景移动绝不意外写入关键帧
-        if (autoRecordKeyframe) {
-          if (finishedBatchRoots.length > 0) {
-            finishedBatchRoots.forEach((rid) => {
-              const rObj = getSceneObjById(rid);
-              if (rObj) upsertObjectKeyframeAtCurrentFrameSilent(rObj);
-            });
-          } else if (selObj) {
-            upsertObjectKeyframeAtCurrentFrameSilent(selObj);
-          }
+        // 1) 开启【自动录帧】时，为拖拽的所有对象写入当前帧关键帧；
+        // 2) 未开自动录帧但在【当前帧(current_frame)】策略下拖拽已有关键帧的角色时，自动在当前时间光标新增/更新关键帧
+        const shouldUpsertObj = (obj) => {
+          if (!obj) return false;
+          if (autoRecordKeyframe) return true;
+          return obj.type === "character" && charAnimEditPolicy === "current_frame" && Array.isArray(obj.keyframes) && obj.keyframes.length > 0;
+        };
+        if (finishedBatchRoots.length > 0) {
+          finishedBatchRoots.forEach((rid) => {
+            const rObj = getSceneObjById(rid);
+            if (shouldUpsertObj(rObj)) upsertObjectKeyframeAtCurrentFrameSilent(rObj);
+          });
+        } else if (shouldUpsertObj(selObj)) {
+          upsertObjectKeyframeAtCurrentFrameSilent(selObj);
         }
         if ((selectedObjId === "__camera__" || selectedObjId === "__camera_target__") && autoRecordKeyframe) {
           recordCameraKeyframeAtCurrentTime();
@@ -18230,31 +18323,48 @@
           newLocal.copy(hc).addScaledVector(dir, clampedDist);
           charObj.targets.head_target = v3ToArr(newLocal);
         } else if (activeHandleKey && Object.prototype.hasOwnProperty.call(FALLBACK_STANDING_TARGETS, activeHandleKey)) {
-          charObj.targets[activeHandleKey] = newArr;
-          const baseSolved = solveMannequinIKBase({...charObj, pos:[0,0,0], rot:[0,0,0], scale:[1,1,1]});
-          if (activeHandleKey === "foot_L") {
-            charObj.targets.foot_L = v3ToArr(baseSolved.joints.ankle_L);
-            charObj.targets.knee_L_pole = v3ToArr(baseSolved.joints.knee_L);
-          } else if (activeHandleKey === "foot_R") {
-            charObj.targets.foot_R = v3ToArr(baseSolved.joints.ankle_R);
-            charObj.targets.knee_R_pole = v3ToArr(baseSolved.joints.knee_R);
-          } else if (activeHandleKey === "hand_L") charObj.targets.hand_L = v3ToArr(baseSolved.joints.wrist_L);
-          else if (activeHandleKey === "hand_R") charObj.targets.hand_R = v3ToArr(baseSolved.joints.wrist_R);
-          else if (activeHandleKey === "chest") charObj.targets.chest = v3ToArr(baseSolved.joints.neck);
-        }
-        if (charAnimEditPolicy === "current_frame" || autoRecordKeyframe) {
-          upsertCharacterKeyframeAtCurrentFrameSilent(charObj);
+          let drivenBySecHand = false;
+          if ((activeHandleKey === "hand_L" || activeHandleKey === "hand_R") && typeof driveTwoHandedBoundPropFromSecondaryHandJS === "function") {
+            const secDrivenProp = (sceneData.objects || []).find((o) => {
+              if (o.type === "character" || !isPropBoundToCharacter(o, currentTime)) return false;
+              const pb = o.parent_binding;
+              if (!pb || !pb.two_handed || pb.target_id !== charObj.id) return false;
+              const sock = pb.socket || "hand_R";
+              if (sock !== "hand_R" && sock !== "hand_L") return false;
+              const secH = (pb.secondary_hand && pb.secondary_hand !== sock) ? pb.secondary_hand : (sock === "hand_R" ? "hand_L" : "hand_R");
+              return secH === activeHandleKey;
+            });
+            if (secDrivenProp) {
+              drivenBySecHand = driveTwoHandedBoundPropFromSecondaryHandJS(charObj, secDrivenProp, activeDragProxy.position, currentTime);
+            }
+          }
+          if (!drivenBySecHand) {
+            charObj.targets[activeHandleKey] = newArr;
+            const baseSolved = solveMannequinIKBase({...charObj, pos:[0,0,0], rot:[0,0,0], scale:[1,1,1]});
+            if (activeHandleKey === "foot_L") {
+              charObj.targets.foot_L = v3ToArr(baseSolved.joints.ankle_L);
+              charObj.targets.knee_L_pole = v3ToArr(baseSolved.joints.knee_L);
+            } else if (activeHandleKey === "foot_R") {
+              charObj.targets.foot_R = v3ToArr(baseSolved.joints.ankle_R);
+              charObj.targets.knee_R_pole = v3ToArr(baseSolved.joints.knee_R);
+            } else if (activeHandleKey === "hand_L") charObj.targets.hand_L = v3ToArr(baseSolved.joints.wrist_L);
+            else if (activeHandleKey === "hand_R") charObj.targets.hand_R = v3ToArr(baseSolved.joints.wrist_R);
+            else if (activeHandleKey === "chest") charObj.targets.chest = v3ToArr(baseSolved.joints.neck);
+          }
         }
         const charGroup = meshMap.get(charObj.id);
         if (charGroup) updateCharacterVisuals(charGroup, charObj);
         if (typeof evaluateBoundPropsAndSecondaryIKAtTime === "function") {
           evaluateBoundPropsAndSecondaryIKAtTime(currentTime);
         }
+        if (charAnimEditPolicy === "current_frame" || autoRecordKeyframe) {
+          upsertCharacterKeyframeAtCurrentFrameSilent(charObj);
+        }
         syncIKSpheresToCharacter(true);
       } else {
         const selObj = sceneData.objects.find((o) => o.id === selectedObjId);
         if (!selObj) return;
-        if (selObj.type === "group" && selectedPartId && Array.isArray(selObj.parts) && selectedObjIds.size <= 1) {
+        if (selObj.type === "group" && selectedPartId && Array.isArray(selObj.parts) && selectedObjIds.size <= 1 && !(typeof isPropBoundToCharacter === "function" && isPropBoundToCharacter(selObj))) {
           const partObj = selObj.parts.find((p) => p.id === selectedPartId);
           const pm = partMeshMap.get(`${selObj.id}::${selectedPartId}`);
           if (partObj && pm) {
@@ -18328,7 +18438,13 @@
               obj.scale = Array.isArray(rSnap.origScaleProp) ? [...rSnap.origScaleProp] : rSnap.origScaleProp;
             }
             if (rSnap.origBasePos) obj.base_pos = [...rSnap.origBasePos];
+            if (rSnap.origBaseRot) obj.base_rot = [...rSnap.origBaseRot];
+            else delete obj.base_rot;
             if (rSnap.origBaseRotY !== undefined) obj.base_rot_y = rSnap.origBaseRotY;
+            if (rSnap.origEditedAtTime !== undefined) obj._editedAtTime = rSnap.origEditedAtTime;
+            else delete obj._editedAtTime;
+            if (rSnap.origBaseEditedAtTime !== undefined) obj._baseEditedAtTime = rSnap.origBaseEditedAtTime;
+            else delete obj._baseEditedAtTime;
             if (rSnap.origLayoutRef) obj.layout_ref = JSON.parse(JSON.stringify(rSnap.origLayoutRef));
             else delete obj.layout_ref;
             obj.keyframes = JSON.parse(JSON.stringify(rSnap.origKeyframes));
@@ -18338,8 +18454,13 @@
             const nextDec = decomposeTRSMatrixJS(nextWorldMat);
 
             if (typeof isPropBoundToCharacter === "function" && isPropBoundToCharacter(obj)) {
-              obj.pos = nextDec.pos;
-              obj.rot = nextDec.rot;
+              const bPosV = new THREE.Vector3();
+              const bQuat = new THREE.Quaternion();
+              const bSclV = new THREE.Vector3();
+              nextWorldMat.decompose(bPosV, bQuat, bSclV);
+              const bRotMat = new THREE.Matrix4().makeRotationFromQuaternion(bQuat);
+              obj.pos = _roundArr3([bPosV.x, bPosV.y, bPosV.z], 4);
+              obj.rot = matrix4ToEulerXYZDegJS(bRotMat);
               if (dragMode === "scale") {
                 obj.size = _roundArr3([
                   Math.max(0.02, rSnap.origSize[0] * activeDragProxy.scale.x),
@@ -18347,7 +18468,7 @@
                   Math.max(0.02, rSnap.origSize[2] * activeDragProxy.scale.z),
                 ], 4);
               }
-              syncBoundPropLocalOffsetFromWorld(obj, currentTime);
+              syncBoundPropLocalOffsetFromWorld(obj, currentTime, bRotMat);
               touchedCharOrVehicleOrBind = true;
               continue;
             }
@@ -18388,9 +18509,10 @@
                 if (Array.isArray(obj.keyframes) && obj.keyframes.length > 0) {
                   const effectivePolicy = autoRecordKeyframe ? "current_frame" : charAnimEditPolicy;
                   if (effectivePolicy === "current_frame") {
+                    upsertCharacterKeyframeAtCurrentFrameSilent(obj, { rotY: fullRot[1] });
                     const fps = Math.max(1, Number(sceneData.fps) || 24);
                     const curFrame = Math.round(currentTime * fps);
-                    const hitKf = obj.keyframes.find((k) => Math.round(Number(k.t || 0) * fps) === curFrame) || obj.keyframes[0];
+                    const hitKf = obj.keyframes.find((k) => Math.round(Number(k.t || 0) * fps) === curFrame);
                     if (hitKf) {
                       hitKf.rot = [...fullRot];
                       hitKf.rot_y = fullRot[1];
@@ -18704,14 +18826,19 @@
       return candidates[0];
     }
 
-    // 命中对象头顶名称标签（人物或吉普车等 Sprite 永远绘制在最上层，优先于网格判定）
+    // 命中对象头顶名称标签（使用屏幕空间胶囊投影精确命中，避免 Sprite raycast 遮挡后方物体）
     function findCharacterBadgeHit(clientX, clientY, paneDom, paneCamera) {
       if (!sceneData) return null;
       const rect = paneDom.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return null;
-      mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(mouse, paneCamera);
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const projV = new THREE.Vector3();
+      const worldPos = new THREE.Vector3();
+      const camPos = new THREE.Vector3();
+      paneCamera.getWorldPosition(camPos);
+      const vFovRad = THREE.MathUtils.degToRad(Number(paneCamera.fov) || 45);
+      const focalPx = (rect.height * 0.5) / Math.max(1e-4, Math.tan(vFovRad * 0.5));
       let best = null;
       meshMap.forEach((grp, id) => {
         const sprite = grp?.userData?.nameBadgeSprite;
@@ -18719,9 +18846,18 @@
         const obj = sceneObjMap.get(id) || sceneData.objects.find((o) => o.id === id);
         if (!obj || isObjectLocked(obj) || !evaluateEntityFinalVisibilityJS(obj, currentTime, false).visible) return;
         sprite.updateMatrixWorld(true);
-        const hits = raycaster.intersectObject(sprite, false);
-        if (hits.length > 0 && (!best || hits[0].distance < best.distance)) {
-          best = { obj, distance: hits[0].distance };
+        sprite.getWorldPosition(worldPos);
+        projV.copy(worldPos).project(paneCamera);
+        if (projV.z < -1 || projV.z > 1) return;
+        const sx = (projV.x * 0.5 + 0.5) * rect.width;
+        const sy = (-projV.y * 0.5 + 0.5) * rect.height;
+        const dist = Math.max(0.1, worldPos.distanceTo(camPos));
+        const halfW = Math.max(18, Math.min(72, (sprite.scale.x * 0.5 * focalPx) / dist + 4));
+        const halfH = Math.max(9, Math.min(24, (sprite.scale.y * 0.5 * focalPx) / dist + 3));
+        if (Math.abs(px - sx) <= halfW && Math.abs(py - sy) <= halfH) {
+          if (!best || dist < best.distance) {
+            best = { obj, distance: dist };
+          }
         }
       });
       return best ? best.obj : null;
@@ -18984,6 +19120,9 @@
 
     function toggleBoxSelectTool(forceState = null) {
       const next = forceState !== null ? Boolean(forceState) : !isBoxSelectToolActive;
+      if (next && typeof quickAddPlacement !== "undefined" && quickAddPlacement && typeof confirmQuickAddPlacement === "function") {
+        confirmQuickAddPlacement(null);
+      }
       if (!next) {
         cancelBoxSelectGesture();
       }
@@ -20251,6 +20390,9 @@
 
     function setTransformTool(mode) {
       const nextMode = ["translate", "rotate", "scale"].includes(mode) ? mode : "none";
+      if (nextMode !== "none" && typeof quickAddPlacement !== "undefined" && quickAddPlacement && typeof confirmQuickAddPlacement === "function") {
+        confirmQuickAddPlacement(null);
+      }
       if (nextMode !== "none" && isBoxSelectToolActive) {
         cancelBoxSelectGesture();
         isBoxSelectToolActive = false;
@@ -20315,6 +20457,9 @@
 
     // 统一四大操作模式切换入口：browse (浏览) | object (物体) | ik (姿态 IK) | camera (摄影机)
     function activateUnifiedMode(uMode, preferredTool = null) {
+      if (typeof quickAddPlacement !== "undefined" && quickAddPlacement && typeof confirmQuickAddPlacement === "function") {
+        confirmQuickAddPlacement(null);
+      }
       if (editGesture) cancelEditGesture();
       if (isBoxSelectToolActive) {
         cancelBoxSelectGesture();
@@ -20326,6 +20471,10 @@
         cameraEditing = false;
         interactionMode = "browse";
         setTransformTool("none");
+        const rightSb = document.getElementById("rightInspectorSidebar");
+        if (typeof toggleRightSidebar === "function" && rightSb && !rightSb.classList.contains("collapsed")) {
+          toggleRightSidebar(false);
+        }
       } else if (uMode === "object") {
         cameraEditing = false;
         if (selectedObjIds.size === 0 && (!selectedObjId || isCameraSelection()) && !preferredTool) {
@@ -20566,25 +20715,204 @@
       requestAnimationFrame(() => clampDropdownAndSubmenusWithinViewport(dd));
     }
 
-    // Shift+A 鼠标位置 2×2 快速添加浮层与鼠标实时跟踪
+    // Shift+A 鼠标位置 2×2 快速添加浮层与鼠标实时跟踪 + 随鼠标移动左键落放
     const lastViewportPointer = { x: window.innerWidth * 0.28, y: window.innerHeight * 0.45 };
     let quickAddSpawnCache = null;
     let quickAddActiveIdx = 0;
+    let quickAddPlacement = null;
+    let quickAddSwallowNextPointerUp = false;
+    let quickAddSwallowClickUntil = 0;
+    let quickAddSwallowContextUntil = 0;
     const QUICK_ADD_KINDS = ["mannequin", "pawn", "cylinder", "box"];
     const addQuickQuadMenuEl = document.getElementById("addQuickQuadMenu");
+
+    function isClientPointInViewportPanes(cx, cy) {
+      if (!Number.isFinite(cx) || !Number.isFinite(cy)) return false;
+      const wRect = workPaneDom?.getBoundingClientRect?.();
+      const cRect = camPaneDom?.getBoundingClientRect?.();
+      const inW = Boolean(wRect && wRect.width > 10 && wRect.height > 10 && cx >= wRect.left && cx <= wRect.right && cy >= wRect.top && cy <= wRect.bottom);
+      const inC = Boolean(cRect && cRect.width > 10 && cRect.height > 10 && cx >= cRect.left && cx <= cRect.right && cy >= cRect.top && cy <= cRect.bottom);
+      return inW || inC;
+    }
+
+    function pushCapturedUndoSnapshot(snap, actionLabel = "修改") {
+      if (!snap || !snap.scene) return;
+      const snapStr = JSON.stringify({
+        o: snap.scene.objects,
+        ck: snap.scene.camera_keyframes,
+        cam: snap.scene.camera || null,
+        sc: snap.scene.camera_speed_curve || null,
+        rig: snap.scene.camera_rig || null,
+        d: snap.scene.duration,
+      });
+      undoStack.push({ snap, snapStr, label: actionLabel });
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      updateUndoRedoButtons();
+    }
+
+    function moveQuickAddPlacementToPointer(cx, cy) {
+      if (!quickAddPlacement || !sceneData) return;
+      if (!isClientPointInViewportPanes(cx, cy)) return;
+      const obj = sceneData.objects?.find((o) => o.id === quickAddPlacement.objId);
+      if (!obj) {
+        quickAddPlacement = null;
+        return;
+      }
+      const spawn = computeCursorAddSpawnPos(cx, cy, { excludeObjId: obj.id });
+      const gp = spawn?.pos || [0, 0, 0];
+      const nextY = Number((Number(gp[1] || 0) + quickAddPlacement.bottomOffsetY).toFixed(3));
+      obj.pos = [Number(gp[0]), nextY, Number(gp[2])];
+      if (obj.type === "character") {
+        const yaw = Number.isFinite(spawn?.facingYawDeg) ? spawn.facingYawDeg : (obj.rot?.[1] || 0);
+        obj.rot = [0, yaw, 0];
+        if (Array.isArray(obj.base_pos) && obj.base_pos.length === 3) {
+          obj.base_pos = [...obj.pos];
+          obj.base_rot_y = yaw;
+        }
+        if (Array.isArray(obj.keyframes) && obj.keyframes.length > 0) {
+          obj.keyframes[0].pos = [...obj.pos];
+          obj.keyframes[0].rot_y = yaw;
+        }
+        const grp = meshMap.get(obj.id);
+        if (grp) updateCharacterVisuals(grp, obj);
+      } else {
+        const m = meshMap.get(obj.id);
+        if (m) m.position.set(obj.pos[0], obj.pos[1], obj.pos[2]);
+      }
+      updatePropertyInspectorUI();
+      logStatus(`✨【${obj.name}】跟随鼠标 [${obj.pos[0].toFixed(2)}, ${obj.pos[1].toFixed(2)}, ${obj.pos[2].toFixed(2)}]（左键放下 · 右键 / Esc 取消）`);
+    }
+
+    function startQuickAddCursorPlacement(obj, actionLabel, preAddSnapshot) {
+      if (!obj) return;
+      quickAddPlacement = {
+        objId: obj.id,
+        name: obj.name || actionLabel,
+        actionLabel,
+        bottomOffsetY: obj.type === "character" ? 0 : Number(((obj.size?.[1] || 0.5) * 0.5).toFixed(4)),
+        preAddSnapshot,
+      };
+      transformControl.detach();
+      if (workPaneDom) workPaneDom.style.cursor = "crosshair";
+      if (camPaneDom) camPaneDom.style.cursor = "crosshair";
+      if (isClientPointInViewportPanes(lastViewportPointer.x, lastViewportPointer.y)) {
+        moveQuickAddPlacementToPointer(lastViewportPointer.x, lastViewportPointer.y);
+      } else {
+        logStatus(`✨【${quickAddPlacement.name}】随鼠标移动中：移入视口并左键点击放下 · 右键 / Esc 取消`);
+      }
+    }
+
+    function confirmQuickAddPlacement(ev = null) {
+      if (!quickAddPlacement) return false;
+      const placement = quickAddPlacement;
+      const inVp = ev && isClientPointInViewportPanes(ev.clientX, ev.clientY);
+      if (inVp) {
+        moveQuickAddPlacementToPointer(ev.clientX, ev.clientY);
+      }
+      const obj = sceneData?.objects?.find((o) => o.id === placement.objId);
+      quickAddPlacement = null;
+      if (workPaneDom) workPaneDom.style.cursor = "";
+      if (camPaneDom) camPaneDom.style.cursor = "";
+      if (inVp) {
+        suppressSelectionUntil = performance.now() + 200;
+        quickAddSwallowNextPointerUp = true;
+        quickAddSwallowClickUntil = performance.now() + 1500;
+      }
+
+      if (placement.preAddSnapshot) {
+        pushCapturedUndoSnapshot(placement.preAddSnapshot, placement.actionLabel || `添加${placement.name}`);
+      }
+      if (obj) {
+        selectedObjId = obj.id;
+        selectedObjIds.clear();
+        selectedObjIds.add(obj.id);
+      }
+      attachGizmoToSelection();
+      renderSceneOutliner();
+      renderTimelineUI();
+      updatePropertyInspectorUI();
+      syncPythonCodeFromScene();
+      if (typeof scheduleAutoSave === "function") scheduleAutoSave();
+      if (obj) {
+        logStatus(`✅ 已放置【${obj.name}】 @ [${obj.pos[0].toFixed(2)}, ${obj.pos[1].toFixed(2)}, ${obj.pos[2].toFixed(2)}]`);
+      }
+      return true;
+    }
+
+    function cancelQuickAddPlacement() {
+      if (!quickAddPlacement) return false;
+      const placement = quickAddPlacement;
+      quickAddPlacement = null;
+      quickAddSwallowNextPointerUp = false;
+      quickAddSwallowClickUntil = 0;
+      if (workPaneDom) workPaneDom.style.cursor = "";
+      if (camPaneDom) camPaneDom.style.cursor = "";
+      suppressSelectionUntil = performance.now() + 200;
+      if (placement.preAddSnapshot) {
+        restoreSnapshotObj(placement.preAddSnapshot);
+      }
+      logStatus(`已取消添加【${placement.name}】`);
+      return true;
+    }
 
     window.addEventListener("pointermove", (e) => {
       lastViewportPointer.x = e.clientX;
       lastViewportPointer.y = e.clientY;
+      if (quickAddPlacement) {
+        moveQuickAddPlacementToPointer(e.clientX, e.clientY);
+      }
     }, true);
     window.addEventListener("pointerdown", (e) => {
       lastViewportPointer.x = e.clientX;
       lastViewportPointer.y = e.clientY;
+      if (quickAddPlacement) {
+        const inVp = isClientPointInViewportPanes(e.clientX, e.clientY);
+        if (inVp && e.button === 0) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          confirmQuickAddPlacement(e);
+          return;
+        }
+        if (inVp && e.button === 2) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          quickAddSwallowContextUntil = performance.now() + 300;
+          cancelQuickAddPlacement();
+          return;
+        }
+        if (!inVp && (e.button === 0 || e.button === 2)) {
+          // 点击视口外 UI 控件时在当前位置定稿且不阻断该 UI 操作
+          confirmQuickAddPlacement(null);
+        }
+      }
       if (addQuickQuadMenuEl?.classList.contains("open") && !e.target.closest?.("#addQuickQuadMenu")) {
         hideQuickAddQuadMenu();
       }
       if (objColorCtxMenuEl?.classList.contains("open") && !e.target.closest?.("#objColorContextMenu")) {
         hideObjColorContextMenu();
+      }
+    }, true);
+    window.addEventListener("pointerup", (e) => {
+      if ((quickAddSwallowNextPointerUp || performance.now() < quickAddSwallowClickUntil) && e.button === 0) {
+        quickAddSwallowNextPointerUp = false;
+        quickAddSwallowClickUntil = performance.now() + 80;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+    window.addEventListener("click", (e) => {
+      if (performance.now() < quickAddSwallowClickUntil && e.button === 0) {
+        quickAddSwallowClickUntil = 0;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+    window.addEventListener("contextmenu", (e) => {
+      if (quickAddPlacement || performance.now() < quickAddSwallowContextUntil) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (quickAddPlacement) cancelQuickAddPlacement();
       }
     }, true);
 
@@ -20603,14 +20931,28 @@
     function executeQuickAddChoice(kind) {
       const ctx = quickAddSpawnCache || computeCursorAddSpawnPos(lastViewportPointer.x, lastViewportPointer.y);
       hideQuickAddQuadMenu();
+      if (quickAddPlacement) cancelQuickAddPlacement();
+      if (stageWorkMode === "shoot") {
+        setStageWorkMode("edit");
+      }
+      const preSnap = captureSnapshotObj();
       const basePos = ctx?.pos || computeViewportCenterSpawnPos();
       const facingYaw = Number.isFinite(ctx?.facingYawDeg) ? ctx.facingYawDeg : 0;
+      const addOpts = { basePos, facingYawDeg: facingYaw, skipAutoOffset: true, skipPushUndo: true, skipPythonSync: true };
+      let created = null;
+      let actionLabel = "添加对象";
       if (kind === "mannequin" || kind === "pawn") {
-        addNewCharacterWithStyle(kind, { basePos, facingYawDeg: facingYaw });
+        actionLabel = kind === "pawn" ? "添加球头人偶" : "添加人物";
+        created = addNewCharacterWithStyle(kind, addOpts);
       } else if (kind === "cylinder") {
-        addNewPrimitive("cylinder", "圆柱体", [0.5, 0.8, 0.5], "#DFE1E3", { basePos });
+        actionLabel = "添加圆柱体";
+        created = addNewPrimitive("cylinder", "圆柱体", [0.5, 0.8, 0.5], "#DFE1E3", addOpts);
       } else if (kind === "box") {
-        addNewPrimitive("box", "立方体", [0.5, 0.5, 0.5], "#EAEBED", { basePos });
+        actionLabel = "添加立方体";
+        created = addNewPrimitive("box", "立方体", [0.5, 0.5, 0.5], "#EAEBED", addOpts);
+      }
+      if (created) {
+        startQuickAddCursorPlacement(created, actionLabel, preSnap);
       }
     }
 
@@ -21461,22 +21803,10 @@
       { id: "edit_redo", group: "对象", label: "重做", kbd: "⇧⌘Z", run: () => performRedo() },
       { id: "obj_delete", group: "对象", label: "删除选中对象 (视口)", kbd: "Del", danger: true, run: () => document.getElementById("btnDeleteSelected")?.click() },
 
-      // 4. 关键帧
+      // 4. 关键帧（仅保留打关键帧，合并至「常用」）
       { id: "kf_record_cam", group: "关键帧", label: "摄影机打关键帧", kbd: "K", run: () => recordCameraKeyframeAtCurrentTime() },
       { id: "kf_record_obj", group: "关键帧", label: "选中对象打关键帧", kbd: "I", run: () => { const animObj = typeof getSelectedAnimatableObject === "function" ? getSelectedAnimatableObject() : null; if (animObj) recordCharacterKeyframe(animObj); else recordActiveTrackKeyframeAtCurrentTime(); } },
-      { id: "kf_record_active", group: "关键帧", label: "录当前轨道", kbd: "", run: () => recordActiveTrackKeyframeAtCurrentTime() },
-      { id: "kf_auto_toggle", group: "关键帧", label: "自动录帧开关", kbd: "", isActive: () => Boolean(autoRecordKeyframe), run: () => toggleAutoRecordKeyframe() },
       { id: "kf_record_all", group: "关键帧", label: "全轨录帧", kbd: "⇧K", run: () => recordAllTimelineKeyframes() },
-      { id: "kf_copy", group: "关键帧", label: "复制帧 (时间轴)", kbd: "⌘C", run: () => copyCurrentKeyframeToClipboard() },
-      { id: "kf_paste", group: "关键帧", label: "粘贴帧 (时间轴)", kbd: "⌘V", run: () => pasteKeyframeFromClipboard() },
-      { id: "kf_delete_selected", group: "关键帧", label: "删除选中帧 (时间轴)", kbd: "Del", danger: true, isDisabled: () => typeof selectedKeyframes === "undefined" || selectedKeyframes.size === 0, run: () => deleteSelectedKeyframesOnly() },
-      { id: "kf_nudge_l1", group: "关键帧", label: "选中帧左移 1 帧", kbd: "⌥←", run: () => shiftSelectedOrActiveKeyframesByFrames(-1) },
-      { id: "kf_nudge_r1", group: "关键帧", label: "选中帧右移 1 帧", kbd: "⌥→", run: () => shiftSelectedOrActiveKeyframesByFrames(1) },
-      { id: "kf_nudge_l5", group: "关键帧", label: "选中帧左移 5 帧", kbd: "⇧⌥←", run: () => shiftSelectedOrActiveKeyframesByFrames(-5) },
-      { id: "kf_nudge_r5", group: "关键帧", label: "选中帧右移 5 帧", kbd: "⇧⌥→", run: () => shiftSelectedOrActiveKeyframesByFrames(5) },
-      { id: "kf_uniform_speed", group: "关键帧", label: "当前轨一键匀速", kbd: "", run: () => redistributeActiveTrackByArcLength() },
-      { id: "kf_clear_track", group: "关键帧", label: "清空当前轨道关键帧", kbd: "⌥X", danger: true, run: () => clearSingleTrackKeyframes() },
-      { id: "kf_clear_all", group: "关键帧", label: "清空本镜全部帧", kbd: "⇧X", danger: true, run: () => clearAllTimelineKeyframes() },
     ];
 
     let activeShortcutsTab = "camera";
@@ -21499,7 +21829,7 @@
             rows: [
               { title: "撤销 / 重做", ids: ["edit_undo", "edit_redo"], sep: "slash", desc: "撤销 / 重做上一步" },
               { title: "界面视图", ids: ["ui_toggle_right", "ui_focus_previz"], sep: "slash", desc: "展开收起右侧栏 / 专注预演模式" },
-              { title: "快速打帧", ids: ["kf_record_cam", "kf_record_obj"], sep: "slash", desc: "摄影机打帧 / 选中对象打帧" },
+              { title: "打关键帧", ids: ["kf_record_cam", "kf_record_obj", "kf_record_all"], sep: "slash", desc: "摄影机 / 选中对象 / 全轨录帧" },
             ],
           },
         ],
@@ -21549,29 +21879,6 @@
               { title: "编组 / 解组", ids: ["obj_group", "obj_ungroup"], sep: "slash", desc: "创建编组 / 解组（保留世界位置）" },
               { title: "进出组编辑", ids: ["obj_enter_group", "obj_exit_group"], sep: "slash", desc: "进入组内编辑 / 退出当前组层级" },
               { title: "删除对象", ids: ["obj_delete"], sep: "slash", desc: "删除选中对象（视口）" },
-            ],
-          },
-        ],
-      },
-      {
-        tab: "animation",
-        label: "动画",
-        sections: [
-          {
-            caption: "关键帧录制与编辑",
-            rows: [
-              { title: "打关键帧", ids: ["kf_record_cam", "kf_record_obj", "kf_record_all"], sep: "slash", desc: "摄影机 / 选中对象 / 全轨录帧" },
-              { title: "复制 / 粘贴帧", ids: ["kf_copy", "kf_paste"], sep: "slash", desc: "复制 / 粘贴关键帧（时间轴）" },
-              {
-                title: "移动选中帧",
-                ids: ["kf_nudge_l1", "kf_nudge_r1"],
-                shiftIds: { kf_nudge_l1: "kf_nudge_l5", kf_nudge_r1: "kf_nudge_r5" },
-                coveredIds: ["kf_nudge_l5", "kf_nudge_r5"],
-                subnote: "按住 Shift：移动 5 帧",
-                sep: "slash",
-                desc: "左右移动 1 帧",
-              },
-              { title: "删除 / 清空帧", ids: ["kf_delete_selected", "kf_clear_track", "kf_clear_all"], sep: "slash", desc: "删选中帧 / 清空当前轨 / 清空本镜" },
             ],
           },
         ],
@@ -21674,7 +21981,7 @@
         "模式与工具": "common",
         "视角与摄影机": "camera",
         "对象": "object",
-        "关键帧": "animation",
+        "关键帧": "common",
       };
 
       const tabsToRender = query
@@ -21859,6 +22166,11 @@
       shortcutsDrawer.classList.toggle("open", nextOpen);
       btnTopShortcutsDrawer?.classList.toggle("active", nextOpen);
       if (nextOpen) {
+        const topbarEl = document.querySelector(".topbar");
+        if (topbarEl) {
+          const tbRect = topbarEl.getBoundingClientRect();
+          shortcutsDrawer.style.top = `${Math.max(54, Math.round(tbRect.bottom + 6))}px`;
+        }
         renderShortcutsDrawerItems();
       }
     }
@@ -22900,14 +23212,14 @@
       };
     }
 
-    function worldToSocketLocalJS(worldPos, worldRot, worldSize, baseSize, socketTf) {
+    function worldToSocketLocalJS(worldPos, worldRot, worldSize, baseSize, socketTf, worldRotMatOverride = null) {
       const pSock = socketTf.pos;
       const R_sock = socketTf.rotMat4;
       const R_sock_inv = R_sock.clone().transpose();
       const sy = Math.max(1e-4, Number(socketTf.scale || 1.0));
       const wPos = Array.isArray(worldPos) && worldPos.length >= 3 ? worldPos : [0, 0, 0];
       const wRot = Array.isArray(worldRot) && worldRot.length >= 3 ? worldRot : [0, 0, 0];
-      const R_world = eulerXYZToMatrix4JS(wRot[0], wRot[1], wRot[2]);
+      const R_world = worldRotMatOverride ? worldRotMatOverride.clone() : eulerXYZToMatrix4JS(wRot[0], wRot[1], wRot[2]);
       const R_local = new THREE.Matrix4().multiplyMatrices(R_sock_inv, R_world);
       const localRot = matrix4ToEulerXYZDegJS(R_local);
       const diffWorld = new THREE.Vector3(
@@ -23130,17 +23442,38 @@
         }
       }
       const getKfRotY = (k, fallback = 0) => (k.rot_y !== undefined ? Number(k.rot_y) : (Array.isArray(k.rot) && k.rot.length >= 2 ? Number(k.rot[1]) : fallback));
+      const baseFbRot = Array.isArray(charObj?.base_rot) && charObj.base_rot.length >= 3
+        ? charObj.base_rot
+        : (Array.isArray(charObj?.rot) && charObj.rot.length >= 3 ? charObj.rot : [0, Number(charObj?.base_rot_y ?? 0), 0]);
+      const getKfRot3 = (k) => (Array.isArray(k?.rot) && k.rot.length >= 3
+        ? [Number(k.rot[0] || 0), Number(k.rot[1] || 0), Number(k.rot[2] || 0)]
+        : [Number(baseFbRot[0] || 0), getKfRotY(k, Number(baseFbRot[1] || 0)), Number(baseFbRot[2] || 0)]);
       if (kfs.length === 0) {
-        return { pos: [...(charObj?.pos || [0, 0, 0])], rotY: Number(charObj?.rot?.[1] || 0) };
+        return { pos: [...(charObj?.pos || [0, 0, 0])], rotY: Number(baseFbRot[1] || 0), rot: [...baseFbRot] };
       }
       const mpChar = charObj?.motion_protection;
       if (kfs.length >= 2 && mpChar && typeof mpChar === "object" && mpChar.enabled && String(mpChar.mode || "smooth_variable").toLowerCase().trim() !== "manual") {
         const plan = getCachedTrackContinuityPlanJS(charObj, sceneArg || sceneData || { duration: Number(kfs[kfs.length - 1].t || 1.0) });
         if (plan && plan.enabled) {
           const evP = evalTrackContinuityAtTimeJS(plan, t);
+          const si = Math.max(0, Math.min(Math.max(0, kfs.length - 2), evP.seg_idx | 0));
+          let rot3Cont = [Number(baseFbRot[0] || 0), Number(evP.rot_y), Number(baseFbRot[2] || 0)];
+          if (kfs.length >= 2) {
+            const a0 = getKfRot3(kfs[si]);
+            const a1 = getKfRot3(kfs[si + 1]);
+            const hasXZ = Math.abs(a0[0]) > 1e-4 || Math.abs(a0[2]) > 1e-4 || Math.abs(a1[0]) > 1e-4 || Math.abs(a1[2]) > 1e-4;
+            if (hasXZ) {
+              const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(a0[0]), THREE.MathUtils.degToRad(a0[1]), THREE.MathUtils.degToRad(a0[2]), _ROT_ORDER));
+              const q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(a1[0]), THREE.MathUtils.degToRad(a1[1]), THREE.MathUtils.degToRad(a1[2]), _ROT_ORDER));
+              q0.slerp(q1, Math.max(0, Math.min(1, Number(evP.seg_alpha || 0))));
+              const eI = new THREE.Euler().setFromQuaternion(q0, _ROT_ORDER);
+              rot3Cont = _roundArr3([THREE.MathUtils.radToDeg(eI.x), THREE.MathUtils.radToDeg(eI.y), THREE.MathUtils.radToDeg(eI.z)], 3);
+            }
+          }
           return {
             pos: [...evP.pos],
             rotY: Number(evP.rot_y),
+            rot: rot3Cont,
             speed: Number(evP.speed || 0),
             accel: Number(evP.accel || 0),
             seg_idx: evP.seg_idx | 0,
@@ -23150,11 +23483,13 @@
         }
       }
       if (kfs.length === 1 || t <= Number(kfs[0].t || 0)) {
-        return { pos: [...(kfs[0].pos || [0, 0, 0])], rotY: getKfRotY(kfs[0], charObj?.rot?.[1] || 0) };
+        const r0_3 = getKfRot3(kfs[0]);
+        return { pos: [...(kfs[0].pos || [0, 0, 0])], rotY: r0_3[1], rot: r0_3 };
       }
       if (t >= Number(kfs[kfs.length - 1].t || 0)) {
         const last = kfs[kfs.length - 1];
-        return { pos: [...(last.pos || [0, 0, 0])], rotY: getKfRotY(last, charObj?.rot?.[1] || 0) };
+        const rL_3 = getKfRot3(last);
+        return { pos: [...(last.pos || [0, 0, 0])], rotY: rL_3[1], rot: rL_3 };
       }
       const times = kfs.map((k) => Number(k.t || 0));
       const modesPos = kfs.map((k) => normalizeCamInterpMode(k.interp_pos || k.interp || "linear"));
@@ -23191,11 +23526,23 @@
           const rotYOut = mRot === "continuous"
             ? evalCameraHermiteChannel(kfs, times, unwrappedRy, modesRot, i, alpha)
             : lerpAngleDeg(getKfRotY(kfs[i], 0), getKfRotY(kfs[i + 1], 0), sRot);
-          return { pos: posOut, rotY: rotYOut };
+          const a0 = getKfRot3(kfs[i]);
+          const a1 = getKfRot3(kfs[i + 1]);
+          const hasXZ = Math.abs(a0[0]) > 1e-4 || Math.abs(a0[2]) > 1e-4 || Math.abs(a1[0]) > 1e-4 || Math.abs(a1[2]) > 1e-4;
+          let rot3Out = [Number(baseFbRot[0] || 0), rotYOut, Number(baseFbRot[2] || 0)];
+          if (hasXZ) {
+            const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(a0[0]), THREE.MathUtils.degToRad(a0[1]), THREE.MathUtils.degToRad(a0[2]), _ROT_ORDER));
+            const q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(a1[0]), THREE.MathUtils.degToRad(a1[1]), THREE.MathUtils.degToRad(a1[2]), _ROT_ORDER));
+            q0.slerp(q1, Math.max(0, Math.min(1, sRot)));
+            const eI = new THREE.Euler().setFromQuaternion(q0, _ROT_ORDER);
+            rot3Out = _roundArr3([THREE.MathUtils.radToDeg(eI.x), THREE.MathUtils.radToDeg(eI.y), THREE.MathUtils.radToDeg(eI.z)], 3);
+          }
+          return { pos: posOut, rotY: rotYOut, rot: rot3Out };
         }
       }
       const last = kfs[kfs.length - 1];
-      return { pos: [...(last.pos || [0, 0, 0])], rotY: getKfRotY(last, charObj?.rot?.[1] || 0) };
+      const rLast3 = getKfRot3(last);
+      return { pos: [...(last.pos || [0, 0, 0])], rotY: rLast3[1], rot: rLast3 };
     }
 
     function phaseWarpC1JS(u, delta) {
@@ -23670,15 +24017,20 @@
       const ckfs = Array.isArray(clone.keyframes) ? clone.keyframes : [];
       if (ckfs.length > 0) {
         const getKfRotY = (k, fallback = 0) => (k.rot_y !== undefined ? Number(k.rot_y) : (Array.isArray(k.rot) && k.rot.length >= 2 ? Number(k.rot[1]) : fallback));
+        const getKfRot3 = (k, fallbackRot = [0, 0, 0]) => (
+          Array.isArray(k.rot) && k.rot.length >= 3
+            ? [Number(k.rot[0] || 0), Number(k.rot[1] || 0), Number(k.rot[2] || 0)]
+            : [Number(fallbackRot[0] || 0), getKfRotY(k, fallbackRot[1] || 0), Number(fallbackRot[2] || 0)]
+        );
         if (ckfs.length === 1 || t <= ckfs[0].t) {
           clone.pos = [...ckfs[0].pos];
-          clone.rot = [0, getKfRotY(ckfs[0], clone.rot?.[1] || 0), 0];
+          clone.rot = getKfRot3(ckfs[0], clone.rot || [0, 0, 0]);
           if (ckfs[0].targets) clone.targets = JSON.parse(JSON.stringify(ckfs[0].targets));
           if (ckfs[0].torso_twist !== undefined) clone.torso_twist = Number(ckfs[0].torso_twist);
         } else if (t >= ckfs[ckfs.length - 1].t) {
           const last = ckfs[ckfs.length - 1];
           clone.pos = [...last.pos];
-          clone.rot = [0, getKfRotY(last, clone.rot?.[1] || 0), 0];
+          clone.rot = getKfRot3(last, clone.rot || [0, 0, 0]);
           if (last.targets) clone.targets = JSON.parse(JSON.stringify(last.targets));
           if (last.torso_twist !== undefined) clone.torso_twist = Number(last.torso_twist);
         } else {
@@ -23693,7 +24045,7 @@
               const sPose = evCharPr.protected ? sPos : evalEasing(alpha, k0.interp_pose || baseM);
               const r0 = getKfRotY(k0, 0), r1 = getKfRotY(k1, 0);
               clone.pos = evCharPr.pos;
-              clone.rot = [0, evCharPr.rotY, 0];
+              clone.rot = Array.isArray(evCharPr.rot) && evCharPr.rot.length >= 3 ? [...evCharPr.rot] : [0, evCharPr.rotY, 0];
               const poseRes = evalCharacterPoseSegmentJS(clone, ckfs, i, alpha, sPose, clone.targets);
               if (poseRes.targets) clone.targets = poseRes.targets;
               if (poseRes.twist !== null && poseRes.twist !== undefined) clone.torso_twist = poseRes.twist;
@@ -23729,6 +24081,13 @@
           const lRy = isLocal ? Number(clone.rot?.[1] || 0) : Number(clone.seat_rot_offset ?? clone.rot?.[1] ?? 0);
           clone.rot = [0, vYaw + lRy, 0];
         }
+      } else if (hasObjectWorldPrefixJS(clone)) {
+        const wRes = getWaypointWorldTransformAtTimeJS(clone, clone.pos || [0, 0, 0], clone.rot || [0, 0, 0], t, sceneData, false);
+        clone.pos = [...wRes.pos];
+        clone.rot = [...wRes.rot];
+        if (Array.isArray(wRes.scale)) clone.scale = [...wRes.scale];
+        delete clone.layout_ref;
+        delete clone.parent_id;
       }
       return clone;
     }
@@ -23853,7 +24212,44 @@
       });
     }
 
-    function syncBoundPropLocalOffsetFromWorld(propObj, t = currentTime) {
+    function driveTwoHandedBoundPropFromSecondaryHandJS(charObj, propObj, desiredSecWorld, t = currentTime) {
+      if (!charObj || !propObj || !desiredSecWorld || !isPropBoundToCharacter(propObj, t)) return false;
+      const pb = propObj.parent_binding;
+      if (!pb || !pb.two_handed) return false;
+      const sockName = pb.socket || "hand_R";
+      let effChar = charObj;
+      if (getParentGroupObj(charObj) || charObj.layout_ref) {
+        const ws = evaluateObjectWorldStateJS(charObj, t);
+        effChar = { ...charObj, pos: ws.pos, rot: ws.rot, scale: ws.scale, _worldResolved: true };
+      }
+      const tgtIk = solveMannequinIK(effChar);
+      const sockTf = getCharacterSocketTransformJS(effChar, tgtIk, sockName);
+      const baseSz = propObj._baseSize || propObj.size || [0.08, 0.12, 0.72];
+      const lPos = pb.local_pos || [0, 0.018, -0.02];
+      const lRot = pb.local_rot || [0, 0, 0];
+      const lScale = pb.local_scale || [1, 1, 1];
+      const wTf = socketLocalToWorldJS(lPos, lRot, lScale, baseSz, sockTf);
+      const secGripArr = Array.isArray(pb.secondary_grip_local) && pb.secondary_grip_local.length >= 3
+        ? pb.secondary_grip_local
+        : [0.0, -0.018, 0.26];
+      const curSecVec = new THREE.Vector3(
+        secGripArr[0] * wTf.renderScale,
+        secGripArr[1] * wTf.renderScale,
+        secGripArr[2] * wTf.renderScale
+      ).applyMatrix4(wTf.R_world);
+      const nextSecVec = desiredSecWorld.clone().sub(wTf.P_world);
+      if (curSecVec.lengthSq() < 1e-6 || nextSecVec.lengthSq() < 1e-6) return false;
+      const u0 = curSecVec.clone().normalize();
+      const u1 = nextSecVec.clone().normalize();
+      const qDelta = new THREE.Quaternion().setFromUnitVectors(u0, u1);
+      const R_world_new = new THREE.Matrix4().makeRotationFromQuaternion(qDelta).multiply(wTf.R_world);
+      propObj.pos = [...wTf.pos];
+      propObj.rot = matrix4ToEulerXYZDegJS(R_world_new);
+      syncBoundPropLocalOffsetFromWorld(propObj, t, R_world_new);
+      return true;
+    }
+
+    function syncBoundPropLocalOffsetFromWorld(propObj, t = currentTime, worldRotMatOverride = null) {
       if (!isPropBoundToCharacter(propObj) || !sceneData) return;
       const pb = propObj.parent_binding;
       const tgtChar = (sceneData.objects || []).find((o) => o.id === pb.target_id && o.type === "character");
@@ -23861,7 +24257,7 @@
       const tgtIk = solveMannequinIK(tgtChar);
       const sockTf = getCharacterSocketTransformJS(tgtChar, tgtIk, pb.socket || "hand_R");
       const baseSz = propObj._baseSize || propObj.size || [0.08, 0.12, 0.72];
-      const loc = worldToSocketLocalJS(propObj.pos, propObj.rot, propObj.size, baseSz, sockTf);
+      const loc = worldToSocketLocalJS(propObj.pos, propObj.rot, propObj.size, baseSz, sockTf, worldRotMatOverride);
       pb.local_pos = loc.local_pos;
       pb.local_rot = loc.local_rot;
       pb.local_scale = loc.local_scale;
@@ -24543,6 +24939,17 @@
       kneeling: "蹲着 / 单膝跪",
     };
 
+    function straightenCharacterUprightForPoseJS(charObj) {
+      if (!charObj || charObj.type !== "character") return;
+      const curRot = Array.isArray(charObj.rot) && charObj.rot.length >= 3 ? charObj.rot : [0, 0, 0];
+      const rx = Number(curRot[0] || 0);
+      const rz = Number(curRot[2] || 0);
+      if (Math.abs(rx) > 0.05 || Math.abs(rz) > 0.05) {
+        const yaw = Number(curRot[1] || 0);
+        charObj.rot = [0, Number(yaw.toFixed(2)), 0];
+      }
+    }
+
     function applyGunPoseByKey(poseKey) {
       if (!sceneData || !poseKey) return false;
       const { charObj, gunObj, reason } = resolveCharAndGunForPose();
@@ -24558,6 +24965,7 @@
 
       const poseLabel = MANNEQUIN_POSE_LABELS[poseKey] || preset.name || poseKey;
       pushUndoSnapshot(`人偶姿态: ${charObj.name} -> ${poseLabel}`);
+      straightenCharacterUprightForPoseJS(charObj);
       charObj.pose_name = poseKey;
       charObj.targets = JSON.parse(JSON.stringify(preset.targets));
       charObj.torso_twist = 0;
@@ -24578,6 +24986,8 @@
           nearKf.targets = JSON.parse(JSON.stringify(preset.targets));
           if (preset.targets?.head_target) nearKf.look_at = [...preset.targets.head_target];
           nearKf.torso_twist = 0;
+          nearKf.rot = [0, Number((charObj.rot?.[1] || nearKf.rot_y || 0).toFixed(2)), 0];
+          nearKf.rot_y = nearKf.rot[1];
         } else if (autoRecordKeyframe || charAnimEditPolicy === "current_frame") {
           recordCharacterKeyframe(charObj);
         }
@@ -25673,6 +26083,7 @@
           return;
         }
         if (boxSelectGesture) { cancelBoxSelectGesture(); e.preventDefault(); return; }
+        if (typeof cancelQuickAddPlacement === "function" && cancelQuickAddPlacement()) { e.preventDefault(); return; }
         if (cancelEditGesture()) { e.preventDefault(); return; }
         if (addQuickQuadMenuEl?.classList.contains("open")) {
           hideQuickAddQuadMenu();
@@ -25736,14 +26147,16 @@
         }
       }
 
-      if (!e.metaKey && !e.ctrlKey && !e.altKey && e.shiftKey &&
-          (timelineFocusActive || document.activeElement?.closest?.("#timelinePanel"))) {
-        if (e.code === "KeyK" || e.code === "KeyX") {
+      // Shift+K：全局全轨录帧（与快捷键面板「常用 → 打关键帧 ⇧K」一致）；Shift+X：仅时间轴焦点下清空全部关键帧
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && e.shiftKey) {
+        if (e.code === "KeyK") {
           e.preventDefault();
-          if (!e.repeat) {
-            if (e.code === "KeyK") recordAllTimelineKeyframes();
-            else clearAllTimelineKeyframes();
-          }
+          if (!e.repeat) recordAllTimelineKeyframes();
+          return;
+        }
+        if (e.code === "KeyX" && (timelineFocusActive || document.activeElement?.closest?.("#timelinePanel"))) {
+          e.preventDefault();
+          if (!e.repeat) clearAllTimelineKeyframes();
           return;
         }
       }
@@ -26001,24 +26414,34 @@
       }
 
       // G / R / T are transform tools, not mode aliases.
-      if (key === "g") {
+      if (key === "g" && !e.shiftKey) {
         e.preventDefault();
         setTransformTool(interactionMode === "ik" ? "translate" : activeTransformTool === "translate" ? "none" : "translate");
         return;
       }
-      if (key === "r") {
+      if (key === "r" && !e.shiftKey) {
         e.preventDefault();
         setTransformTool(interactionMode === "ik" ? "rotate" : activeTransformTool === "rotate" ? "none" : "rotate");
         return;
       }
-      if (key === "t") {
+      if (key === "t" && !e.shiftKey) {
         e.preventDefault();
         setTransformTool(interactionMode === "ik" ? "scale" : activeTransformTool === "scale" ? "none" : "scale");
         return;
       }
 
+      // Shift + K：全局全轨道打关键帧（摄影机 + 所有未锁定角色/已建轨道对象）
+      if (e.shiftKey && (key === "k" || e.code === "KeyK")) {
+        e.preventDefault();
+        resetCameraKeyboardNavMotion(true);
+        if (typeof recordAllTimelineKeyframes === "function") {
+          recordAllTimelineKeyframes();
+        }
+        return;
+      }
+
       // K 键：摄影机打关键帧（记录当前摄影机机位、目标点与焦距关键帧）
-      if (key === "k") {
+      if (key === "k" && !e.shiftKey) {
         e.preventDefault();
         resetCameraKeyboardNavMotion(true);
         if (typeof recordCameraKeyframeAtCurrentTime === "function") {
@@ -26030,7 +26453,7 @@
       }
 
       // I 键：打当前活动轨道（选中对象或右视口/摄影机轨道）关键帧
-      if (key === "i") {
+      if (key === "i" && !e.shiftKey) {
         e.preventDefault();
         if (typeof recordActiveTrackKeyframeAtCurrentTime === "function") {
           recordActiveTrackKeyframeAtCurrentTime();
@@ -26420,12 +26843,14 @@
       if (stageWorkMode === "shoot") {
         setStageWorkMode("edit");
       }
-      pushUndoSnapshot(`添加${name}`);
+      if (!opts?.skipPushUndo) pushUndoSnapshot(`添加${name}`);
       const id = nextUniqueObjectId(type);
       const count = sceneData.objects.filter((o) => o.type === type).length;
       const rawBase = Array.isArray(opts?.basePos) ? opts.basePos : computeViewportCenterSpawnPos();
       const halfH = (size[1] || 0.5) * 0.5;
-      const base = resolveNonOverlappingPropPos(rawBase, Math.max(0.45, Math.min(1.8, Math.max(size[0] || 0.5, size[2] || 0.5) * 0.85)), rawBase[1] + halfH);
+      const base = opts?.skipAutoOffset
+        ? [...rawBase]
+        : resolveNonOverlappingPropPos(rawBase, Math.max(0.45, Math.min(1.8, Math.max(size[0] || 0.5, size[2] || 0.5) * 0.85)), rawBase[1] + halfH);
       const obj = {
         id,
         name: `${name}_${count + 1}`,
@@ -26447,9 +26872,10 @@
       rebuildThreeScene();
       renderSceneOutliner();
       renderTimelineUI();
-      syncPythonCodeFromScene();
+      if (!opts?.skipPythonSync) syncPythonCodeFromScene();
       closeAllTopMenus();
       logStatus(`＋ 已添加 ${obj.name} (${type}) @ [${obj.pos[0].toFixed(2)}, ${obj.pos[1].toFixed(2)}, ${obj.pos[2].toFixed(2)}]`);
+      return obj;
     }
 
     document.getElementById("btnAddBox")?.addEventListener("click", () => addNewPrimitive("box", "方体", [0.5, 0.5, 0.5], "#EAEBED"));
@@ -26769,7 +27195,7 @@
     }
 
     // 计算鼠标位置（或视口中心）对应的 3D 落点：过滤墙侧/屋顶背面（仅采纳 normal.y >= 0.6 承载面），未命中回退 Y=0 地面或相机前方
-    function computeCursorAddSpawnPos(clientX = null, clientY = null) {
+    function computeCursorAddSpawnPos(clientX = null, clientY = null, opts = {}) {
       let targetCam = typeof workCamera !== "undefined" ? workCamera : directorCamera;
       let targetOrbit = typeof workOrbit !== "undefined" ? workOrbit.target : (typeof camOrbit !== "undefined" ? camOrbit.target : null);
       let ndcX = 0;
@@ -26811,6 +27237,7 @@
           if (child.userData?.isSketchUpEdge || child.userData?.isSceneGroupHelper) return;
           const oid = child.userData?.objId;
           if (oid) {
+            if (opts?.excludeObjId && oid === opts.excludeObjId) return;
             const obj = sceneData?.objects?.find((o) => o.id === oid);
             if (obj && (obj.type === "character" || obj.arch_role === "roof" || obj.arch_role === "ceiling")) return;
           }
@@ -26834,12 +27261,15 @@
           const pos = [Number(groundHit.x.toFixed(3)), 0, Number(groundHit.z.toFixed(3))];
           return { pos, facingYawDeg: calcFacingYawDeg(pos) };
         }
-        const fwd = new THREE.Vector3();
-        targetCam.getWorldDirection(fwd);
+        const fwd = rc.ray.direction.clone();
         fwd.y = 0;
+        if (fwd.lengthSq() < 1e-5) {
+          targetCam.getWorldDirection(fwd);
+          fwd.y = 0;
+        }
         if (fwd.lengthSq() > 1e-5) fwd.normalize();
         else fwd.set(0, 0, -1);
-        const fallbackPt = targetCam.position.clone().addScaledVector(fwd, 3.5);
+        const fallbackPt = targetCam.position.clone().addScaledVector(fwd, 3.8);
         const pos = [Number(fallbackPt.x.toFixed(3)), 0, Number(fallbackPt.z.toFixed(3))];
         return { pos, facingYawDeg: calcFacingYawDeg(pos) };
       }
@@ -26862,7 +27292,7 @@
     const CHAR_STAGE_PALETTE = ["#D98178", "#73A9D8", "#79B69C", "#D4B56C", "#A18ACB", "#62B4BC", "#D99C68", "#C984A4"];
     function addNewCharacterWithStyle(bodyStyle = "mannequin", opts = {}) {
       const styleKey = bodyStyle === "pawn" ? "pawn" : "mannequin";
-      pushUndoSnapshot(styleKey === "pawn" ? "添加球头人偶" : "添加人物");
+      if (!opts?.skipPushUndo) pushUndoSnapshot(styleKey === "pawn" ? "添加球头人偶" : "添加人物");
       const existingChars = sceneData.objects.filter((o) => o.type === "character");
       const charCount = existingChars.length;
       const id = nextUniqueObjectId("char");
@@ -26894,8 +27324,9 @@
         [-1.65, 0.0],
         [1.65, 0.0],
       ];
-      let chosenPos = null;
+      let chosenPos = opts?.skipAutoOffset ? [Number(anchor[0].toFixed(3)), anchor[1], Number(anchor[2].toFixed(3))] : null;
       for (const [dx, dz] of candidateOffsets) {
+        if (chosenPos) break;
         const cx = Number((anchor[0] + dx).toFixed(3));
         const cy = anchor[1];
         const cz = Number((anchor[2] + dz).toFixed(3));
@@ -26947,7 +27378,7 @@
       activeHandleKey = "pelvis";
       setInteractionMode("object");
       rebuildThreeScene();
-      syncPythonCodeFromScene();
+      if (!opts?.skipPythonSync) syncPythonCodeFromScene();
       closeAllTopMenus();
       const styleDesc = styleKey === "pawn" ? "球头人偶" : "关节人偶";
       logStatus(`已添加【${newChar.name}】（${styleDesc}，位置 [${posX.toFixed(1)}, ${posY.toFixed(1)}, ${posZ.toFixed(1)}]）；按 G 移动 / R 旋转 / T 缩放`);
@@ -27249,10 +27680,25 @@
           return;
         }
         pushUndoSnapshot(`切换姿势: ${preset.name}`);
+        straightenCharacterUprightForPoseJS(charObj);
         charObj.pose_name = poseKey;
         charObj.targets = JSON.parse(JSON.stringify(preset.targets));
         charObj.torso_twist = 0;
         charObj.pins = { ...preset.pins };
+        if (Array.isArray(charObj.keyframes) && charObj.keyframes.length > 0) {
+          const fps = Math.max(1, Number(sceneData.fps) || 24);
+          const curFrame = Math.round(currentTime * fps);
+          const nearKf = charObj.keyframes.find((k) => Math.round(Number(k.t || 0) * fps) === curFrame || Math.abs(Number(k.t || 0) - currentTime) <= 0.06);
+          if (nearKf) {
+            nearKf.pose_name = poseKey;
+            nearKf.targets = JSON.parse(JSON.stringify(preset.targets));
+            nearKf.torso_twist = 0;
+            nearKf.rot = [0, Number((charObj.rot?.[1] || nearKf.rot_y || 0).toFixed(2)), 0];
+            nearKf.rot_y = nearKf.rot[1];
+          } else if (autoRecordKeyframe || charAnimEditPolicy === "current_frame") {
+            recordCharacterKeyframe(charObj);
+          }
+        }
         selectedObjId = charObj.id;
         setInteractionMode((charObj.body_style || globalCharBodyStyle) === "pawn" ? "object" : "ik");
         rebuildThreeScene();
@@ -28207,11 +28653,8 @@
         allowLockComp: true,
         syncRail: true,
       });
-      if ((channel === "all" || channel === "pos") && typeof rescheduleConstantSpeedPathTimes === "function") {
-        const resch = rescheduleConstantSpeedPathTimes(sceneData, "__camera__", { source: "path_edit" });
-        if (resch && resch.active && typeof invalidateCameraSpeedCurveCache === "function") {
-          invalidateCameraSpeedCurveCache();
-        }
+      if (typeof invalidateCameraSpeedCurveCache === "function") {
+        invalidateCameraSpeedCurveCache();
       }
       const recordedFrame = Math.round(Number(targetKf?.t ?? t) * fps);
       activeTimelineTrackId = "__camera__";
@@ -28254,10 +28697,11 @@
 
       let newKf;
       if (targetObj.type === "character") {
-        const { savePos, saveRotY } = _resolveCharacterKeyframableLocalPoseJS(targetObj, t);
+        const { savePos, saveRotY, saveRot } = _resolveCharacterKeyframableLocalPoseJS(targetObj, t);
         newKf = {
           t,
           pos: [...savePos],
+          rot: Array.isArray(saveRot) && saveRot.length >= 3 ? [...saveRot] : [0, saveRotY, 0],
           rot_y: saveRotY,
           scale: [...getCharScaleXYZ(targetObj)],
           pose_name: targetObj.pose_name || "standing",
@@ -28300,9 +28744,6 @@
       targetObj.keyframes.sort((a, b) => a.t - b.t);
       delete targetObj._editedAtTime;
       if (typeof invalidateCameraSpeedCurveCache === "function") invalidateCameraSpeedCurveCache();
-      if (typeof rescheduleConstantSpeedPathTimes === "function" && targetObj.motion_protection?.mode === "constant_speed") {
-        rescheduleConstantSpeedPathTimes(sceneData, targetObj.id, { source: "path_edit" });
-      }
       selectedObjId = targetObj.id;
       activeTimelineTrackId = targetObj.id;
       selectedKeyframes.clear();
@@ -28448,9 +28889,14 @@
         sceneData.camera_keyframes = result.scene.camera_keyframes;
         const objects = new Map(result.scene.objects.map(o=>[o.id,o]));
         (sceneData.objects || []).forEach(o => { if (objects.has(o.id) && Array.isArray(o.keyframes)) o.keyframes = objects.get(o.id).keyframes || []; });
+        if (sceneData.camera_speed_curve && typeof sceneData.camera_speed_curve === "object") {
+          sceneData.camera_speed_curve.compositions = buildSyncedCompositionsForScene(sceneData, sceneData.camera_speed_curve.compositions);
+        }
+        if (typeof invalidateCameraSpeedCurveCache === "function") invalidateCameraSpeedCurveCache();
         selectedKeyframes.clear();
         applyCameraAtTime(currentTime);
         updateDirectorCamRigVisual(); updateCharacterPathsVisual(); renderTimelineUI();
+        if (typeof renderSpeedCurveUI === "function") renderSpeedCurveUI();
         syncPythonCodeFromScene();
         showCameraScreenshotToast(`关键帧 ${result.stats.before} → ${result.stats.after}，可撤销；请检查动作后保存`);
       } catch (error) { showCameraScreenshotToast(`精简失败：${error.message}`, true); }
@@ -29479,6 +29925,11 @@
     // 获取当前操作轨道：优先遵循用户在时间轴明确点选的 activeTimelineTrackId 与 selectedObjId
     function getActiveTrackForSpeedBar() {
       if (!sceneData) return { kfs: [], isCam: true, label: "摄影机", trackId: "__camera__" };
+      if (viewLayoutMode === "right" || (activePane === "right" && !timelineFocusActive)) {
+        activeTimelineTrackId = "__camera__";
+        if (!Array.isArray(sceneData.camera_keyframes)) sceneData.camera_keyframes = [];
+        return { kfs: sceneData.camera_keyframes, isCam: true, label: "摄影机", trackId: "__camera__" };
+      }
       if (
         selectedObjId === "__camera__" ||
         selectedObjId === "__camera_target__" ||
@@ -30615,8 +31066,27 @@
         setTextInPlace(vfTimeHud, `TC ${tc} | ${currentTime.toFixed(2)}s (F:${frameIdx})`);
       }
       if (kfPlayhead) {
-        const labelW = getTimelineLabelWidth();
-        kfPlayhead.style.left = `calc(${labelW + 10}px + (100% - ${labelW + 20}px) * ${viewRatio})`;
+        const rulerRow = document.querySelector(".dopesheet-ruler-row");
+        if (rulerRow && dopeSheetRows) {
+          const sbw = Math.max(0, dopeSheetRows.offsetWidth - dopeSheetRows.clientWidth);
+          rulerRow.style.paddingRight = `${sbw}px`;
+        }
+        const parentEl = kfPlayhead.parentElement;
+        const laneInner = dopeSheetRows?.querySelector(".ds-lane-inner") || document.querySelector(".dopesheet-ruler-row .ds-ruler-inner");
+        if (parentEl && laneInner) {
+          const pRect = parentEl.getBoundingClientRect();
+          const lRect = laneInner.getBoundingClientRect();
+          if (lRect.width > 10) {
+            const xPx = (lRect.left - pRect.left) + lRect.width * viewRatio;
+            kfPlayhead.style.left = `${xPx.toFixed(2)}px`;
+          } else {
+            const labelW = getTimelineLabelWidth();
+            kfPlayhead.style.left = `calc(${labelW + 10}px + (100% - ${labelW + 20}px) * ${viewRatio})`;
+          }
+        } else {
+          const labelW = getTimelineLabelWidth();
+          kfPlayhead.style.left = `calc(${labelW + 10}px + (100% - ${labelW + 20}px) * ${viewRatio})`;
+        }
         kfPlayhead.style.display = (currentTime >= vStart - 1e-4 && currentTime <= vEnd + 1e-4) ? "block" : "none";
       }
       if (typeof updateSpeedCurvePlayheadLightweight === "function") {
@@ -30973,6 +31443,7 @@
           });
         }
       });
+      updateTimelinePlayheadLightweightUI();
     }
 
     function evaluateSceneConstraintsAtTime(t) {
@@ -31172,15 +31643,23 @@
           _mountedWorldCacheWeakMap.delete(obj);
           if (Array.isArray(obj.base_pos) && obj.base_pos.length === 3) {
             obj.pos = [...obj.base_pos];
-            if (typeof obj.base_rot_y === "number") obj.rot = [0, obj.base_rot_y, 0];
+            if (Array.isArray(obj.base_rot) && obj.base_rot.length >= 3) obj.rot = [...obj.base_rot];
+            else if (typeof obj.base_rot_y === "number") obj.rot = [0, obj.base_rot_y, 0];
             const grp = meshMap.get(obj.id);
             if (grp) updateCharacterVisuals(grp, obj);
           }
           return;
         }
+        if (!isPlaying && obj._editedAtTime !== undefined && Math.abs(obj._editedAtTime - t) < 1e-4) {
+          const grp = meshMap.get(obj.id);
+          if (grp) updateCharacterVisuals(grp, obj);
+          if (obj.id === selectedObjId) updatedSelectedChar = true;
+          return;
+        }
         if (charAnimEditPolicy === "base_only" && !isPlaying && obj._baseEditedAtTime === t && Array.isArray(obj.base_pos)) {
           obj.pos = [...obj.base_pos];
-          if (typeof obj.base_rot_y === "number") obj.rot = [0, obj.base_rot_y, 0];
+          if (Array.isArray(obj.base_rot) && obj.base_rot.length >= 3) obj.rot = [...obj.base_rot];
+          else if (typeof obj.base_rot_y === "number") obj.rot = [0, obj.base_rot_y, 0];
           const grp = meshMap.get(obj.id);
           if (grp) updateCharacterVisuals(grp, obj);
           if (obj.id === selectedObjId) updatedSelectedChar = true;
@@ -34696,6 +35175,11 @@
 
     function applyLoadedSceneDict(loadedScene, statusMsg = "", isBlankNew = false) {
       if (typeof endTimelineGesture === "function") endTimelineGesture(false, "load_scene");
+      if (quickAddPlacement) {
+        quickAddPlacement = null;
+        if (workPaneDom) workPaneDom.style.cursor = "";
+        if (camPaneDom) camPaneDom.style.cursor = "";
+      }
       _isRestoringOrLoadingScene = true;
       try {
         soloActiveState = null;
@@ -36860,30 +37344,156 @@
       updateCameraGateLayout();
     }
 
-    function _stampCameraHudOverlay(ctx, exportW, exportH, focalMm, camHeightM) {
-      if (!ctx) return;
-      const fontSize = Math.max(12, Math.round(exportH * 0.025));
-      const labelText = `焦距 ${focalMm}mm  |  机位高度 ${Number(camHeightM).toFixed(2)}m`;
-      ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
-      ctx.textBaseline = "middle";
-      const textW = Math.ceil(ctx.measureText(labelText).width);
-      const padX = Math.max(10, Math.round(exportH * 0.022));
-      const padY = Math.max(10, Math.round(exportH * 0.022));
-      const innerPadH = Math.max(9, Math.round(fontSize * 0.72));
-      const boxH = Math.max(24, Math.round(fontSize * 1.85));
-      const boxW = textW + innerPadH * 2;
-      const radius = Math.max(5, Math.round(boxH * 0.24));
+    function _getCameraHudBarHeight(frameW, frameH) {
+      const raw = Math.min(Math.max(36, frameW * 0.038), Math.max(36, frameH * 0.088));
+      return Math.max(34, Math.min(56, Math.round(raw / 2) * 2));
+    }
+
+    function _getCameraHudTelemetryMeta(focalMm, camHeightM, aspectKeyOverride = null) {
+      const fpsText = (document.getElementById("vfFpsDisplay")?.textContent || "").trim() || "23.976";
+      const shutterText = (document.getElementById("vfShutterDisplay")?.textContent || "").trim() || "172.8°";
+      const aspectText = customAspectRatioNum
+        ? `${customAspectRatioNum.toFixed(2)}:1`
+        : (aspectKeyOverride || (document.getElementById("vfRecHud")?.textContent || "").trim() || currentAspectRatio || "2.39:1");
+      const lensText = `${Math.round(Number(focalMm) || currentFocalMm || 35)}mm`;
+      const heightText = `${Number.isFinite(Number(camHeightM)) ? Number(camHeightM).toFixed(2) : "1.50"}m`;
+      return { fpsText, shutterText, aspectText, lensText, heightText };
+    }
+
+    function _stampCameraHudOverlay(ctx, frameW, frameH, barH, focalMm, camHeightM, aspectKeyOverride = null) {
+      if (!ctx || barH <= 0) return;
+      const { fpsText, shutterText, aspectText, lensText, heightText } = _getCameraHudTelemetryMeta(
+        focalMm,
+        camHeightM,
+        aspectKeyOverride
+      );
+      const barY = Math.max(0, frameH - barH);
+      const monoFamily = `"SF Mono", "Menlo", "DIN Alternate", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace`;
+
+      const computeMetrics = (scale) => {
+        const kSize = Math.max(7.5, Math.round(9.5 * scale * 10) / 10);
+        const vSize = Math.max(9.5, Math.round(13.0 * scale * 10) / 10);
+        const kFont = `600 ${kSize}px ${monoFamily}`;
+        const vFont = `700 ${vSize}px ${monoFamily}`;
+        const dotR = Math.max(3.2, 4.7 * scale);
+        const dotGap = 5.5 * scale;
+        const kvGap = 4.5 * scale;
+        const pillPadX = 6.5 * scale;
+        const itemGap = 13.0 * scale;
+        const padX = Math.max(8, Math.round(12 * scale));
+
+        const measure = (font, txt) => {
+          ctx.font = font;
+          return ctx.measureText(txt).width;
+        };
+
+        const stbyW = measure(vFont, "STBY");
+        const fpsKW = measure(kFont, "FPS");
+        const fpsVW = measure(vFont, fpsText);
+        const shutKW = measure(kFont, "开口角");
+        const shutVW = measure(vFont, shutterText);
+        const aspKW = measure(kFont, "画幅");
+        const aspVW = measure(vFont, aspectText);
+        const lensKW = measure(kFont, "LENS");
+        const lensVW = measure(vFont, lensText);
+        const hgtKW = measure(kFont, "机高");
+        const hgtVW = measure(vFont, heightText);
+
+        const items = [
+          { type: "stby", w: dotR * 2 + dotGap + stbyW },
+          { type: "kv", k: "FPS", v: fpsText, kW: fpsKW, vW: fpsVW, w: fpsKW + kvGap + fpsVW },
+          { type: "kv", k: "开口角", v: shutterText, kW: shutKW, vW: shutVW, w: shutKW + kvGap + shutVW },
+          { type: "pill", k: "画幅", v: aspectText, kW: aspKW, vW: aspVW, w: pillPadX * 2 + aspKW + kvGap + aspVW },
+          { type: "pill", k: "LENS", v: lensText, kW: lensKW, vW: lensVW, w: pillPadX * 2 + lensKW + kvGap + lensVW },
+          { type: "kv", k: "机高", v: heightText, kW: hgtKW, vW: hgtVW, w: hgtKW + kvGap + hgtVW },
+        ];
+        const contentW = items.reduce((acc, it) => acc + it.w, 0) + itemGap * (items.length - 1);
+        return { scale, kSize, vSize, kFont, vFont, dotR, dotGap, kvGap, pillPadX, itemGap, padX, items, contentW };
+      };
+
       ctx.save();
-      ctx.beginPath();
-      if (typeof ctx.roundRect === "function") ctx.roundRect(padX, padY, boxW, boxH, radius);
-      else ctx.rect(padX, padY, boxW, boxH);
-      ctx.fillStyle = "rgba(15, 20, 28, 0.76)";
-      ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-      ctx.stroke();
-      ctx.fillStyle = "#F3F6FA";
-      ctx.fillText(labelText, padX + innerPadH, padY + boxH * 0.52);
+      // 底部 ARRI 监视器样式黑条底标（30% 不透明度叠加在画面底缘）+ 顶部分割细线
+      ctx.fillStyle = "rgba(11, 13, 16, 0.30)";
+      ctx.fillRect(0, barY, frameW, barH);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.fillRect(0, barY, frameW, 1);
+
+      const baseScale = barH / 32.0;
+      let m = computeMetrics(baseScale);
+      const maxContentW = Math.max(40, frameW - m.padX * 2);
+      if (m.contentW > maxContentW) {
+        const fitScale = Math.max(0.5, baseScale * (maxContentW / m.contentW));
+        m = computeMetrics(fitScale);
+      }
+
+      const centerY = barY + 1 + (barH - 1) * 0.5;
+      const baselineY = centerY + m.vSize * 0.36;
+      const pillH = Math.max(16, Math.round(Math.min(barH - 8, 21.5 * m.scale)));
+      const pillY = centerY - pillH * 0.5;
+      const pillR = Math.max(3, 4.2 * m.scale);
+
+      const applyTextShadow = () => {
+        ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+        ctx.shadowBlur = Math.max(2, 3.2 * m.scale);
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 1;
+      };
+      const clearShadow = () => {
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+      };
+
+      ctx.textBaseline = "alphabetic";
+      let curX = m.padX;
+      for (let i = 0; i < m.items.length; i++) {
+        const it = m.items[i];
+        if (it.type === "stby") {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(curX + m.dotR, centerY, m.dotR, 0, Math.PI * 2);
+          ctx.fillStyle = "#4ADE80";
+          ctx.shadowColor = "rgba(74, 222, 128, 0.78)";
+          ctx.shadowBlur = Math.max(4, 8 * m.scale);
+          ctx.fill();
+          ctx.restore();
+
+          applyTextShadow();
+          ctx.font = m.vFont;
+          ctx.fillStyle = "#4ADE80";
+          ctx.fillText("STBY", curX + m.dotR * 2 + m.dotGap, baselineY);
+        } else if (it.type === "pill") {
+          clearShadow();
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") ctx.roundRect(curX, pillY, it.w, pillH, pillR);
+          else ctx.rect(curX, pillY, it.w, pillH);
+          ctx.fillStyle = "rgba(11, 13, 16, 0.24)";
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+          ctx.stroke();
+
+          applyTextShadow();
+          ctx.font = m.kFont;
+          ctx.fillStyle = "#CBD5E1";
+          ctx.fillText(it.k, curX + m.pillPadX, baselineY);
+
+          ctx.font = m.vFont;
+          ctx.fillStyle = "#F8FAFC";
+          ctx.fillText(it.v, curX + m.pillPadX + it.kW + m.kvGap, baselineY);
+        } else {
+          applyTextShadow();
+          ctx.font = m.kFont;
+          ctx.fillStyle = "#CBD5E1";
+          ctx.fillText(it.k, curX, baselineY);
+
+          ctx.font = m.vFont;
+          ctx.fillStyle = "#F8FAFC";
+          ctx.fillText(it.v, curX + it.kW + m.kvGap, baselineY);
+        }
+        curX += it.w + m.itemGap;
+      }
       ctx.restore();
     }
 
@@ -36898,8 +37508,11 @@
     }
 
     function renderCleanCameraFrame(options = {}) {
-      const { exportW, exportH } = getSceneExportDimensions();
+      const { exportW: frameW, exportH: frameH, aspectKey } = getSceneExportDimensions();
       const hideHud = Boolean(options && options.hideHud);
+      const barH = hideHud ? 0 : _getCameraHudBarHeight(frameW, frameH);
+      const outW = frameW;
+      const outH = frameH;
       const prevSize = new THREE.Vector2();
       renderer.getSize(prevSize);
       const prevPixelRatio = renderer.getPixelRatio();
@@ -36916,36 +37529,36 @@
           : Number(sceneData?.camera?.pos?.[1] ?? 1.5);
 
         directorCamera.clearViewOffset();
-        directorCamera.aspect = exportW / exportH;
+        directorCamera.aspect = frameW / frameH;
         directorCamera.fov = shotFovDeg;
         directorCamera.updateProjectionMatrix();
 
         renderer.setScissorTest(false);
         renderer.setPixelRatio(1);
-        renderer.setSize(exportW, exportH, false);
-        renderer.setViewport(0, 0, exportW, exportH);
+        renderer.setSize(frameW, frameH, false);
+        renderer.setViewport(0, 0, frameW, frameH);
         renderer.render(threeScene, directorCamera);
 
-        // 在导出的截图左上角叠加半透明深灰角标：焦距 (mm) + 机位高度 (m)（当 hideHud=true 时输出完全无叠加纯净摄影机预览画面）
+        // 截图默认在画面底部叠加 30% 透明度 ARRI 监视器样式黑条底标（当 hideHud=true 时输出完全无叠加纯净摄影机预览画面）
         const targetCanvas = (options && options.targetCanvas instanceof HTMLCanvasElement) ? options.targetCanvas : null;
         const skipDataUrl = Boolean(options && options.skipDataUrl);
         if (targetCanvas) {
-          if (targetCanvas.width !== exportW) targetCanvas.width = exportW;
-          if (targetCanvas.height !== exportH) targetCanvas.height = exportH;
+          if (targetCanvas.width !== outW) targetCanvas.width = outW;
+          if (targetCanvas.height !== outH) targetCanvas.height = outH;
           const tctx = targetCanvas.getContext("2d", { alpha: false });
           if (tctx) {
-            tctx.drawImage(renderer.domElement, 0, 0, exportW, exportH);
-            if (!hideHud) _stampCameraHudOverlay(tctx, exportW, exportH, focalMm, camHeightM);
+            tctx.drawImage(renderer.domElement, 0, 0, frameW, frameH);
+            if (!hideHud) _stampCameraHudOverlay(tctx, frameW, frameH, barH, focalMm, camHeightM, aspectKey);
           }
           if (!skipDataUrl) imageDataUrl = targetCanvas.toDataURL("image/png");
         } else if (!hideHud) {
           const compCanvas = document.createElement("canvas");
-          compCanvas.width = exportW;
-          compCanvas.height = exportH;
+          compCanvas.width = outW;
+          compCanvas.height = outH;
           const ctx = compCanvas.getContext("2d");
           if (ctx) {
-            ctx.drawImage(renderer.domElement, 0, 0, exportW, exportH);
-            _stampCameraHudOverlay(ctx, exportW, exportH, focalMm, camHeightM);
+            ctx.drawImage(renderer.domElement, 0, 0, frameW, frameH);
+            _stampCameraHudOverlay(ctx, frameW, frameH, barH, focalMm, camHeightM, aspectKey);
             if (!skipDataUrl) imageDataUrl = compCanvas.toDataURL("image/png");
           }
         } else if (!skipDataUrl) {
@@ -36965,7 +37578,20 @@
       const metaCamHeightM = Number.isFinite(directorCamera.position?.y)
         ? Number(directorCamera.position.y)
         : Number(sceneData?.camera?.pos?.[1] ?? 1.5);
-      return { imageDataUrl, exportW, exportH, sceneLabel, shotLabel, sceneName, shotName, focalMm: metaFocalMm, camHeightM: metaCamHeightM };
+      return {
+        imageDataUrl,
+        exportW: outW,
+        exportH: outH,
+        frameW,
+        frameH,
+        barH,
+        sceneLabel,
+        shotLabel,
+        sceneName,
+        shotName,
+        focalMm: metaFocalMm,
+        camHeightM: metaCamHeightM,
+      };
     }
 
     function prepareCleanCameraBatchSession(options = {}) {
@@ -36984,8 +37610,11 @@
       const prevFov = directorCamera.fov;
 
       const { exportW: rawW, exportH: rawH, aspectKey } = getSceneExportDimensions();
-      const exportW = Math.max(2, Math.round(rawW / 2) * 2);
-      const exportH = Math.max(2, Math.round(rawH / 2) * 2);
+      const frameW = Math.max(2, Math.round(rawW / 2) * 2);
+      const frameH = Math.max(2, Math.round(rawH / 2) * 2);
+      const barH = hideHud ? 0 : _getCameraHudBarHeight(frameW, frameH);
+      const exportW = frameW;
+      const exportH = frameH;
       const fps = Math.max(1, Math.min(120, Math.round(Number(options.fps) || getProjectFps())));
       const duration = getProjectDuration();
       const totalFrames = Math.max(1, Math.round(duration * fps));
@@ -36993,11 +37622,11 @@
 
       const cleanState = _beginCleanCameraViewportState(prevTime);
       directorCamera.clearViewOffset();
-      directorCamera.aspect = exportW / exportH;
+      directorCamera.aspect = frameW / frameH;
       renderer.setScissorTest(false);
       renderer.setPixelRatio(1);
-      renderer.setSize(exportW, exportH, false);
-      renderer.setViewport(0, 0, exportW, exportH);
+      renderer.setSize(frameW, frameH, false);
+      renderer.setViewport(0, 0, frameW, frameH);
 
       let hudCanvas = null;
       let hudCtx = null;
@@ -37012,6 +37641,9 @@
       return {
         exportW,
         exportH,
+        frameW,
+        frameH,
+        barH,
         aspectKey,
         fps,
         duration,
@@ -37028,17 +37660,17 @@
           }
           const shotFovDeg = getTrueVerticalFovDeg();
           directorCamera.clearViewOffset();
-          directorCamera.aspect = exportW / exportH;
+          directorCamera.aspect = frameW / frameH;
           directorCamera.fov = shotFovDeg;
           directorCamera.updateProjectionMatrix();
           renderer.render(threeScene, directorCamera);
           if (hideHud || !hudCtx) return renderer.domElement;
-          hudCtx.drawImage(renderer.domElement, 0, 0, exportW, exportH);
+          hudCtx.drawImage(renderer.domElement, 0, 0, frameW, frameH);
           const focalMm = fovToFocalMm(shotFovDeg);
           const camHeightM = Number.isFinite(directorCamera.position?.y)
             ? Number(directorCamera.position.y)
             : Number(sceneData?.camera?.pos?.[1] ?? 1.5);
-          _stampCameraHudOverlay(hudCtx, exportW, exportH, focalMm, camHeightM);
+          _stampCameraHudOverlay(hudCtx, frameW, frameH, barH, focalMm, camHeightM, aspectKey);
           return hudCanvas;
         },
         dispose() {
@@ -38851,9 +39483,10 @@
         };
       });
 
-      // 保留既有的手动/自定义非关键帧构图锚点（例如 6.13s 等用户或导入项目锚点）
+      // 仅保留显式标记为自定义锚点或用户手工编辑过名称的非关键帧构图点，避免已删除关键帧残留为幽灵构图
       prevList.forEach((prevC, pi) => {
         if (matchedPrevIndices.has(pi) || !prevC) return;
+        if (prevC.custom_anchor !== true && prevC.user_edited_label !== true) return;
         const ptT = Math.max(0.0, Math.min(dur, Number(prevC.t ?? prevC.path_tau ?? -99)));
         if (ptT <= 0.05 || ptT >= dur - 0.05) return;
         if (result.some((r) => Math.abs(Number(r.t) - ptT) <= 0.04)) return;
@@ -38863,6 +39496,7 @@
           path_tau: Number(Number(prevC.path_tau ?? ptT).toFixed(4)),
           locked: prevC.locked !== false,
           label: prevC.label || `${formatShortSecText(ptT)} 构图`,
+          ...(prevC.custom_anchor ? { custom_anchor: true } : {}),
           ...(prevC.user_edited_label ? { user_edited_label: true } : {}),
         });
       });
@@ -38937,6 +39571,7 @@
 
     function getMasterLinkedChannel(arcTable) {
       if (!arcTable) return "pos";
+      if (arcTable.total_pos <= 0.02 && arcTable.total_rot > 0.5) return "rot";
       if (arcTable.total_pos > 1e-5) return "pos";
       if (arcTable.total_rot > 1e-4) return "rot";
       if (arcTable.total_zoom > 1e-4) return "zoom";
@@ -39184,8 +39819,13 @@
       const evalWithBundle = (tq) => {
         if (!curveEnabled && previewBundle) {
           if (previewBundle.linked) {
-            const masterCh = getMasterLinkedChannel(previewBundle.arc_table);
-            const [tauQ] = evalChannelTauAndSpeedJS(previewBundle.arc_table, previewBundle[masterCh], tq, true);
+            let tauQ;
+            if (previewBundle.use_gen_master && previewBundle.gen) {
+              [tauQ] = evalChannelTauAndSpeedJS(previewBundle.arc_table, previewBundle.gen, tq, true);
+            } else {
+              const masterCh = getMasterLinkedChannel(previewBundle.arc_table);
+              [tauQ] = evalChannelTauAndSpeedJS(previewBundle.arc_table, previewBundle[masterCh], tq, true);
+            }
             return evalCameraBaseAtTau(scene, tauQ, true);
           }
           const [tauP] = evalChannelTauAndSpeedJS(previewBundle.arc_table, previewBundle.pos, tq, false);
@@ -39208,7 +39848,9 @@
       if (channel === "rot") {
         const u0 = c0.look_dir, u1 = c1.look_dir;
         const dot = Math.max(-1.0, Math.min(1.0, u0[0] * u1[0] + u0[1] * u1[1] + u0[2] * u1[2]));
-        return (Math.acos(dot) * (180.0 / Math.PI)) / dt;
+        const dLook = Math.acos(dot) * (180.0 / Math.PI);
+        const dRoll = Math.abs(Number(c1.roll_deg || 0) - Number(c0.roll_deg || 0));
+        return Math.hypot(dLook, dRoll) / dt;
       }
       return Math.abs(c1.focal_mm_exact - c0.focal_mm_exact) / dt;
     }
@@ -39217,6 +39859,12 @@
       if (nextTab === "speed_curve") {
         if (!isCameraContextSelected() && autoSelectCamera) {
           selectTimelineTrack("__camera__", false);
+        }
+        if (sceneData && scActiveChannel === "pos") {
+          const arcTable = buildCameraArcLengthTableJS(sceneData);
+          if (arcTable && arcTable.total_pos <= 0.02 && arcTable.total_rot > 0.5) {
+            scActiveChannel = "rot";
+          }
         }
         activeTimelineTab = "speed_curve";
         if (isTimelineBodyCollapsed) setTimelineBodyCollapsed(false);
@@ -39381,6 +40029,8 @@
       const solvedPos = solveCameraSpeedCurveChannelJS(arcTable, cfg, "pos");
       const solvedRot = solveCameraSpeedCurveChannelJS(arcTable, cfg, "rot");
       const solvedZoom = solveCameraSpeedCurveChannelJS(arcTable, cfg, "zoom");
+      const useGenMaster = linked && shouldUseGenLinkedMasterJS(arcTable, solvedPos);
+      const solvedGen = useGenMaster ? solveCameraSpeedCurveChannelJS(arcTable, cfg, "gen") : null;
       let unlinkedConflicts = [];
       if (scene.camera_speed_curve?.enabled) {
         unlinkedConflicts = getSolvedCameraSpeedBundleJS(scene).unlinked_conflicts || [];
@@ -39388,9 +40038,11 @@
       return {
         arc_table: arcTable,
         linked,
+        use_gen_master: useGenMaster,
         pos: solvedPos,
         rot: solvedRot,
         zoom: solvedZoom,
+        gen: solvedGen,
         unlinked_conflicts: unlinkedConflicts,
       };
     }
@@ -40981,6 +41633,7 @@
       performUndo,
       performRedo,
       saveCurrentShotToBank,
+      getQuickAddPlacementState: () => quickAddPlacement ? { objId: quickAddPlacement.objId, name: quickAddPlacement.name } : null,
       setAutoSaveEnabled,
       autoSaveNow: () => runAutoSaveNow({ silent: false, force: true }),
       getAutoSaveState: () => ({

@@ -90,55 +90,172 @@ import math
 
 
 def _stamp_camera_hud_on_pil(pil_img, scene: dict):
-    """在后端兜底导出的截图左上角叠加半透明深灰角标：焦距 (mm) + 机位高度 (m)。"""
+    """在后端兜底导出的截图画面底部叠加 30% 透明度 ARRI 监视器样式黑条底标。"""
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
         cam = (scene or {}).get("camera") or {}
         fov_deg = float(cam.get("fov") or 37.8)
         focal_mm = int(round(float(cam.get("focal_mm") or (24.0 / (2.0 * math.tan(math.radians(max(4.0, min(130.0, fov_deg))) * 0.5))))))
         cam_pos = cam.get("pos") or [0.0, 1.5, 0.0]
         cam_h = float(cam_pos[1]) if len(cam_pos) > 1 else 1.5
-        label = f"焦距 {focal_mm}mm  |  机位高度 {cam_h:.2f}m"
+        raw_fps = (scene or {}).get("fps")
+        fps_text = "23.976" if (raw_fps is None or abs(float(raw_fps) - 24.0) < 0.05) else f"{float(raw_fps):g}"
+        shutter_text = "172.8°"
+        aspect_text = str(cam.get("aspect_ratio") or "2.39:1").strip() or "2.39:1"
+        lens_text = f"{focal_mm}mm"
+        height_text = f"{cam_h:.2f}m"
 
         base = pil_img.convert("RGBA")
+        frame_w, frame_h = base.size
+        raw_bar_h = min(max(36.0, frame_w * 0.038), max(36.0, frame_h * 0.088))
+        bar_h = max(34, min(56, int(round(raw_bar_h / 2.0)) * 2))
+        bar_y = max(0, frame_h - bar_h)
+
+        bar_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        bar_draw = ImageDraw.Draw(bar_layer)
+        bar_draw.rectangle([0, bar_y, frame_w, frame_h], fill=(11, 13, 16, 77))
+        bar_draw.line([(0, bar_y), (frame_w, bar_y)], fill=(255, 255, 255, 41), width=1)
+
         overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
-        h = base.size[1]
-        font_size = max(12, int(round(h * 0.025)))
-        font = None
-        for fp in (
-            "/System/Library/Fonts/PingFang.ttc",
-            "/System/Library/Fonts/STHeiti Medium.ttc",
-            "/System/Library/Fonts/Hiragino Sans GB.ttc",
-        ):
-            if os.path.exists(fp):
-                try:
-                    font = ImageFont.truetype(fp, font_size)
-                    break
-                except Exception:
-                    pass
-        if font is None:
-            font = ImageFont.load_default()
 
-        bbox = draw.textbbox((0, 0), label, font=font)
-        tw = max(40, bbox[2] - bbox[0])
-        pad_x = max(10, int(round(h * 0.022)))
-        pad_y = max(10, int(round(h * 0.022)))
-        inner_h = max(9, int(round(font_size * 0.72)))
-        box_h = max(24, int(round(font_size * 1.85)))
-        box_w = tw + inner_h * 2
-        radius = max(5, int(round(box_h * 0.24)))
+        def _pick_font(paths, size_px, weight=None, ttc_index=0):
+            for fp in paths:
+                if os.path.exists(fp):
+                    try:
+                        f = ImageFont.truetype(fp, size_px, index=ttc_index) if fp.endswith(".ttc") else ImageFont.truetype(fp, size_px)
+                        if weight is not None and hasattr(f, "set_variation_by_axes"):
+                            try:
+                                axes = f.get_variation_axes()
+                                f.set_variation_by_axes([
+                                    weight if a.get("name") == b"Weight" else a.get("default", weight)
+                                    for a in axes
+                                ])
+                            except Exception:
+                                pass
+                        return f
+                    except Exception:
+                        pass
+            return ImageFont.load_default()
 
-        draw.rounded_rectangle(
-            [pad_x, pad_y, pad_x + box_w, pad_y + box_h],
-            radius=radius,
-            fill=(15, 20, 28, 194),
-            outline=(255, 255, 255, 56),
-            width=1,
+        mono_paths = (
+            "/System/Library/Fonts/SFNSMono.ttf",
+            "/System/Library/Fonts/Menlo.ttc",
+            "/System/Library/Fonts/SFNS.ttf",
         )
-        text_y = pad_y + (box_h - (bbox[3] - bbox[1])) * 0.5 - bbox[1]
-        draw.text((pad_x + inner_h, text_y), label, font=font, fill=(243, 246, 250, 255))
-        return Image.alpha_composite(base, overlay).convert("RGB")
+        cjk_paths = (
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/System/Library/Fonts/STHeiti Medium.ttc",
+            "/System/Library/Fonts/PingFang.ttc",
+        )
+
+        def _is_ascii(txt: str) -> bool:
+            return all(ord(ch) < 128 or ch in "°" for ch in txt)
+
+        def _build_layout(scale: float):
+            k_size = max(8, int(round(9.5 * scale)))
+            v_size = max(10, int(round(13.0 * scale)))
+            k_mono = _pick_font(mono_paths, k_size, weight=600, ttc_index=1)
+            v_mono = _pick_font(mono_paths, v_size, weight=700, ttc_index=1)
+            k_cjk = _pick_font(cjk_paths, k_size, ttc_index=2)
+            v_cjk = _pick_font(cjk_paths, v_size, ttc_index=2)
+            dot_r = max(3.2, 4.7 * scale)
+            dot_gap = 5.5 * scale
+            kv_gap = 4.5 * scale
+            pill_pad_x = 6.5 * scale
+            item_gap = 13.0 * scale
+            pad_x = max(8.0, round(12.0 * scale))
+
+            def _font_for(txt: str, is_val: bool):
+                if _is_ascii(txt):
+                    return v_mono if is_val else k_mono
+                return v_cjk if is_val else k_cjk
+
+            def _tw(txt: str, is_val: bool) -> float:
+                return float(draw.textlength(txt, font=_font_for(txt, is_val)))
+
+            items = [
+                {"type": "stby", "w": dot_r * 2 + dot_gap + _tw("STBY", True)},
+                {"type": "kv", "k": "FPS", "v": fps_text, "kw": _tw("FPS", False), "vw": _tw(fps_text, True)},
+                {"type": "kv", "k": "开口角", "v": shutter_text, "kw": _tw("开口角", False), "vw": _tw(shutter_text, True)},
+                {"type": "pill", "k": "画幅", "v": aspect_text, "kw": _tw("画幅", False), "vw": _tw(aspect_text, True)},
+                {"type": "pill", "k": "LENS", "v": lens_text, "kw": _tw("LENS", False), "vw": _tw(lens_text, True)},
+                {"type": "kv", "k": "机高", "v": height_text, "kw": _tw("机高", False), "vw": _tw(height_text, True)},
+            ]
+            for it in items:
+                if it["type"] == "kv":
+                    it["w"] = it["kw"] + kv_gap + it["vw"]
+                elif it["type"] == "pill":
+                    it["w"] = pill_pad_x * 2 + it["kw"] + kv_gap + it["vw"]
+            content_w = sum(it["w"] for it in items) + item_gap * (len(items) - 1)
+            return {
+                "scale": scale,
+                "v_size": v_size,
+                "dot_r": dot_r,
+                "dot_gap": dot_gap,
+                "kv_gap": kv_gap,
+                "pill_pad_x": pill_pad_x,
+                "item_gap": item_gap,
+                "pad_x": pad_x,
+                "items": items,
+                "content_w": content_w,
+                "_font_for": _font_for,
+            }
+
+        base_scale = bar_h / 32.0
+        m = _build_layout(base_scale)
+        max_w = max(40.0, frame_w - m["pad_x"] * 2.0)
+        if m["content_w"] > max_w:
+            fit_scale = max(0.5, base_scale * (max_w / m["content_w"]))
+            m = _build_layout(fit_scale)
+
+        center_y = bar_y + 1.0 + (bar_h - 1.0) * 0.5
+        baseline_y = center_y + m["v_size"] * 0.36
+        pill_h = max(16, int(round(min(bar_h - 8, 21.5 * m["scale"]))))
+        pill_y0 = center_y - pill_h * 0.5
+        pill_r = max(3, int(round(4.2 * m["scale"])))
+        cur_x = m["pad_x"]
+        font_for = m["_font_for"]
+
+        glow_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        glow_draw = ImageDraw.Draw(glow_layer)
+        shadow_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        shadow_draw = ImageDraw.Draw(shadow_layer)
+
+        def _draw_shadow_text(pos, txt, font, fill):
+            shadow_draw.text((pos[0], pos[1] + 1), txt, font=font, fill=(0, 0, 0, 184), anchor="ls")
+            draw.text(pos, txt, font=font, fill=fill, anchor="ls")
+
+        for it in m["items"]:
+            if it["type"] == "stby":
+                cx = cur_x + m["dot_r"]
+                r = m["dot_r"]
+                glow_draw.ellipse([cx - r, center_y - r, cx + r, center_y + r], fill=(74, 222, 128, 200))
+                draw.ellipse([cx - r, center_y - r, cx + r, center_y + r], fill=(74, 222, 128, 255))
+                _draw_shadow_text((cur_x + r * 2 + m["dot_gap"], baseline_y), "STBY", font_for("STBY", True), (74, 222, 128, 255))
+            elif it["type"] == "pill":
+                draw.rounded_rectangle(
+                    [cur_x, pill_y0, cur_x + it["w"], pill_y0 + pill_h],
+                    radius=pill_r,
+                    fill=(11, 13, 16, 61),
+                    outline=(255, 255, 255, 61),
+                    width=1,
+                )
+                _draw_shadow_text((cur_x + m["pill_pad_x"], baseline_y), it["k"], font_for(it["k"], False), (203, 213, 225, 255))
+                _draw_shadow_text((cur_x + m["pill_pad_x"] + it["kw"] + m["kv_gap"], baseline_y), it["v"], font_for(it["v"], True), (248, 250, 252, 255))
+            else:
+                _draw_shadow_text((cur_x, baseline_y), it["k"], font_for(it["k"], False), (203, 213, 225, 255))
+                _draw_shadow_text((cur_x + it["kw"] + m["kv_gap"], baseline_y), it["v"], font_for(it["v"], True), (248, 250, 252, 255))
+            cur_x += it["w"] + m["item_gap"]
+
+        glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=max(2.0, 3.2 * m["scale"])))
+        shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(radius=max(1.0, 1.4 * m["scale"])))
+        out_img = Image.alpha_composite(base, bar_layer)
+        out_img = Image.alpha_composite(out_img, shadow_layer)
+        out_img = Image.alpha_composite(out_img, glow_layer)
+        out_img = Image.alpha_composite(out_img, overlay)
+        return out_img.convert("RGB")
     except Exception:
         return pil_img
 
@@ -482,6 +599,30 @@ def _copy_file_unique(src_file: str, target_dir: str, stem: str, ext: str) -> Tu
     return filename, dest_path
 
 
+def _next_sequential_export_stem(prefix: str, scene_label: str = "", ext: str = ".mp4") -> str:
+    """按顺序分配递增编号尾号（_001、_002、_003...），同时扫描 exports/ 与 ~/Downloads/<场景名>/ 避免重号或乱序。"""
+    import re as _re
+    safe_scene_dir = _sanitize_export_label(scene_label, "未命名场景", max_len=64) if scene_label else ""
+    dirs_to_scan = [EXPORT_DIR]
+    if safe_scene_dir:
+        dirs_to_scan.append(os.path.join(os.path.expanduser("~/Downloads"), safe_scene_dir))
+    pat = _re.compile(r"^" + _re.escape(prefix) + r"_(\d{1,6})" + _re.escape(ext) + r"$", _re.IGNORECASE)
+    max_num = 0
+    for d in dirs_to_scan:
+        if not d or not os.path.isdir(d):
+            continue
+        try:
+            for fname in os.listdir(d):
+                m = pat.match(fname)
+                if m:
+                    num = int(m.group(1))
+                    if num > max_num:
+                        max_num = num
+        except OSError:
+            pass
+    return f"{prefix}_{max_num + 1:03d}"
+
+
 def _save_file_to_downloads_scene_dir(
     src_file: str, scene_label: str, stem: str, ext: str
 ) -> Tuple[str, str]:
@@ -768,9 +909,8 @@ class DirectorHandler(BaseHTTPRequestHandler):
                 else:
                     safe_scene = _sanitize_export_label(eff_scene_label, "未命名场景")
                     safe_shot = _sanitize_export_label(eff_shot_label, "第1镜")
-                    ms_part = int(time.time() * 1000) % 1000
-                    ts_str = f"{time.strftime('%Y%m%d_%H%M%S')}_{ms_part:03d}"
-                    base_stem = f"极速导出_{safe_scene}_{safe_shot}_{ts_str}"
+                    prefix = f"极速导出_{safe_scene}_{safe_shot}"
+                    base_stem = _next_sequential_export_stem(prefix, eff_scene_label, ".mp4")
 
                 tmp_out_fd, tmp_out_path = tempfile.mkstemp(prefix="mds_fastmp4_", suffix=".mp4")
                 os.close(tmp_out_fd)
@@ -1348,21 +1488,19 @@ class DirectorHandler(BaseHTTPRequestHandler):
 
             os.makedirs(EXPORT_DIR, exist_ok=True)
             raw_filename = str(payload.get("filename", "")).strip()
-            ms_suffix = int(time.time() * 1000) % 1000
-            ts_label = f"{time.strftime('%Y%m%d_%H%M%S')}_{ms_suffix:03d}"
             if (not raw_filename) or raw_filename.startswith("director-stage-"):
                 safe_scene_stem = _sanitize_export_label(raw_scene_name, "未命名场景", max_len=48)
                 safe_shot_stem = _sanitize_export_label(raw_shot_name, "第1镜", max_len=36)
-                safe_name = f"{safe_scene_stem}_{safe_shot_stem}_{ts_label}.mp4"
+                prefix = f"{safe_scene_stem}_{safe_shot_stem}"
+                safe_name = f"{_next_sequential_export_stem(prefix, raw_scene_name, '.mp4')}.mp4"
             else:
                 safe_name = os.path.basename(raw_filename)
                 if not safe_name.endswith(".mp4"):
                     safe_name += ".mp4"
-                # 始终避免覆盖已有成片：若同名文件已存在，自动附加唯一时间戳后缀
                 candidate_path = os.path.join(EXPORT_DIR, safe_name)
                 if os.path.exists(candidate_path):
                     stem = safe_name[:-4]
-                    safe_name = f"{stem}_{ts_label}.mp4"
+                    safe_name = f"{_next_sequential_export_stem(stem, raw_scene_name, '.mp4')}.mp4"
             out_path = os.path.join(EXPORT_DIR, safe_name)
 
             try:
@@ -1448,6 +1586,7 @@ class DirectorHandler(BaseHTTPRequestHandler):
                         render_scene_frame_pil(scene, t_val, width=width, height=height),
                         scene,
                     )
+                    width, height = pil_img.size
                     pil_img.save(out_path, format="PNG")
                 else:
                     raise ValueError("未收到有效的摄影机画面数据")
@@ -1493,6 +1632,7 @@ class DirectorHandler(BaseHTTPRequestHandler):
                             render_scene_frame_pil(scene, t_val, width=width, height=height),
                             scene,
                         )
+                        width, height = pil_img.size
                         pil_img.save(tmp_png_path, format="PNG")
                     else:
                         raise ValueError("未收到有效的摄影机画面数据")
@@ -1547,9 +1687,8 @@ class DirectorHandler(BaseHTTPRequestHandler):
 
                 safe_scene = _sanitize_export_label(eff_scene_label, "未命名场景")
                 safe_shot = _sanitize_export_label(eff_shot_label, "第1镜")
-                ms_part = int(time.time() * 1000) % 1000
-                ts_str = f"{time.strftime('%Y%m%d_%H%M%S')}_{ms_part:03d}"
-                base_stem = f"录屏_{safe_scene}_{safe_shot}_{ts_str}"
+                prefix = f"录屏_{safe_scene}_{safe_shot}"
+                base_stem = _next_sequential_export_stem(prefix, eff_scene_label, ".mp4")
 
                 ffmpeg_exe = _find_ffmpeg_exe()
 

@@ -275,8 +275,8 @@
           <option value="project">跟随工程帧率</option>
         </select>
       </label>
-      <label class="cam-rec-opt-row" title="默认纯净无界面、无文字角标；勾选则在左上角附带焦距与机高">
-        <span>叠加焦距/机高角标</span>
+      <label class="cam-rec-opt-row" title="默认纯净无界面、无底部底标；勾选则在底部附带监视器参数黑条">
+        <span>叠加底部参数黑条</span>
         <input type="checkbox" id="chkCamRecShowHud" />
       </label>
       <label class="cam-rec-opt-row" title="录完自动转码为 H.264 MP4 并按场景名归档到 macOS 下载文件夹">

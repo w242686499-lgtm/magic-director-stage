@@ -5272,7 +5272,9 @@ def build_camera_arc_length_table(scene: Dict[str, Any]) -> Dict[str, Any]:
         d_pos = math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2])
         u0, u1 = samples[j - 1]["look_dir"], samples[j]["look_dir"]
         dot_u = max(-1.0, min(1.0, u0[0] * u1[0] + u0[1] * u1[1] + u0[2] * u1[2]))
-        d_rot = math.degrees(math.acos(dot_u))
+        d_look = math.degrees(math.acos(dot_u))
+        d_roll = abs(float(samples[j].get("roll_deg", 0.0) or 0.0) - float(samples[j - 1].get("roll_deg", 0.0) or 0.0))
+        d_rot = math.hypot(d_look, d_roll)
         d_zoom = abs(samples[j]["focal_mm_exact"] - samples[j - 1]["focal_mm_exact"])
         s_pos.append(s_pos[-1] + d_pos)
         s_rot.append(s_rot[-1] + d_rot)
@@ -5827,7 +5829,19 @@ def solve_camera_speed_curve_channel(
 
     cusp_stop_times: List[float] = []
     if mode_cfg != "manual" and preset != "manual":
-        chan_cusps = sorted(float(c) for c in ((arc_table.get("cusps") or {}).get(channel) or []))
+        if channel == "gen":
+            gen_cusps = list((arc_table.get("cusps") or {}).get("pos") or [])
+            for rc in ((arc_table.get("cusps") or {}).get("rot") or []):
+                rc_f = float(rc)
+                t_lo, t_hi = max(0.0, rc_f - 0.15), min(dur, rc_f + 0.15)
+                loc_pos = _eval_arc_at_tau(arc_table, "pos", t_hi) - _eval_arc_at_tau(arc_table, "pos", t_lo)
+                loc_rot = _eval_arc_at_tau(arc_table, "rot", t_hi) - _eval_arc_at_tau(arc_table, "rot", t_lo)
+                if loc_pos <= 0.05 or 0.02 * loc_rot > 1.5 * loc_pos:
+                    if not any(abs(float(x) - rc_f) <= 1e-3 for x in gen_cusps):
+                        gen_cusps.append(rc_f)
+            chan_cusps = sorted(float(c) for c in gen_cusps)
+        else:
+            chan_cusps = sorted(float(c) for c in ((arc_table.get("cusps") or {}).get(channel) or []))
         for tau_c in chan_cusps:
             if tau_c <= 1e-3 or tau_c >= dur - 1e-3:
                 continue
@@ -6147,6 +6161,34 @@ def _eval_channel_tau_and_speed(
     return dur, 0.0, solved_chan["total_length"]
 
 
+def _should_use_gen_linked_master(
+    arc_table: Dict[str, Any],
+    curve_cfg: Dict[str, Any],
+    solved_pos: Dict[str, Any],
+) -> bool:
+    """联动模式下，若镜头含『原地/微移大摇镜』段，改用综合弧长 s_gen 驱动共享 tau，避免前段冻结+末端甩镜。"""
+    if not arc_table or float(arc_table.get("total_pos", 0.0) or 0.0) <= 1e-5:
+        return False
+    if float(arc_table.get("total_rot", 0.0) or 0.0) <= 1e-4 and float(arc_table.get("total_zoom", 0.0) or 0.0) <= 1e-4:
+        return False
+    ch_pos = (curve_cfg.get("channels") or {}).get("pos") or {}
+    preset = str(ch_pos.get("preset") or curve_cfg.get("preset") or "continuous_push").lower().strip()
+    mode_cfg = str(ch_pos.get("mode") or curve_cfg.get("mode") or "").lower().strip()
+    pos_pts = ch_pos.get("points") or []
+    if (preset in ("custom", "manual") or mode_cfg == "manual") and len(pos_pts) > 0:
+        return False
+    for iv in (solved_pos.get("intervals") or []):
+        tau_a = float(iv.get("tau_a", iv.get("t_a", 0.0)))
+        tau_b = float(iv.get("tau_b", iv.get("t_b", 0.0)))
+        ds_pos = float(iv.get("delta_s", 0.0))
+        ds_rot = max(0.0, _eval_arc_at_tau(arc_table, "rot", tau_b) - _eval_arc_at_tau(arc_table, "rot", tau_a))
+        ds_zoom = max(0.0, _eval_arc_at_tau(arc_table, "zoom", tau_b) - _eval_arc_at_tau(arc_table, "zoom", tau_a))
+        weighted_ang_zoom = 0.02 * ds_rot + 0.01 * ds_zoom
+        if weighted_ang_zoom > max(0.15, 2.5 * ds_pos) or (ds_pos <= 0.02 and (ds_rot >= 2.0 or ds_zoom >= 2.0)):
+            return True
+    return False
+
+
 def _get_solved_camera_speed_bundle(scene: Dict[str, Any]) -> Dict[str, Any]:
     sig = _build_camera_speed_curve_signature(scene)
     cached = _SPEED_CURVE_SOLVE_CACHE.get(sig)
@@ -6159,12 +6201,16 @@ def _get_solved_camera_speed_bundle(scene: Dict[str, Any]) -> Dict[str, Any]:
     solved_pos = solve_camera_speed_curve_channel(arc_table, curve_cfg, "pos")
     solved_rot = solve_camera_speed_curve_channel(arc_table, curve_cfg, "rot")
     solved_zoom = solve_camera_speed_curve_channel(arc_table, curve_cfg, "zoom")
+    use_gen_master = linked and _should_use_gen_linked_master(arc_table, curve_cfg, solved_pos)
+    solved_gen = solve_camera_speed_curve_channel(arc_table, curve_cfg, "gen") if use_gen_master else None
     bundle = {
         "arc_table": arc_table,
         "linked": linked,
         "pos": solved_pos,
         "rot": solved_rot,
         "zoom": solved_zoom,
+        "gen": solved_gen,
+        "use_gen_master": use_gen_master,
     }
     _SPEED_CURVE_SOLVE_CACHE[sig] = bundle
     while len(_SPEED_CURVE_SOLVE_CACHE) > _SPEED_CURVE_CACHE_MAX:
@@ -6181,7 +6227,11 @@ def _eval_camera_rail_state(scene: Dict[str, Any], t: float) -> Dict[str, Any]:
     bundle = _get_solved_camera_speed_bundle(scene)
     arc_table = bundle["arc_table"]
     if bundle["linked"]:
-        if arc_table["total_pos"] > 1e-5:
+        if arc_table["total_pos"] <= 0.02 and arc_table["total_rot"] > 0.5:
+            tau_shared, _, _ = _eval_channel_tau_and_speed(arc_table, bundle["rot"], t, allow_gen_fallback=True)
+        elif bundle.get("use_gen_master") and bundle.get("gen") is not None:
+            tau_shared, _, _ = _eval_channel_tau_and_speed(arc_table, bundle["gen"], t, allow_gen_fallback=True)
+        elif arc_table["total_pos"] > 1e-5:
             tau_shared, _, _ = _eval_channel_tau_and_speed(arc_table, bundle["pos"], t, allow_gen_fallback=True)
         elif arc_table["total_rot"] > 1e-4:
             tau_shared, _, _ = _eval_channel_tau_and_speed(arc_table, bundle["rot"], t, allow_gen_fallback=True)
