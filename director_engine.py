@@ -8724,16 +8724,17 @@ def render_su_minimal_frame(scene: Dict[str, Any], t: float, width: int = 1280, 
                     for f in make_limb_prism_between(J[j_mid], J[j_end], r_l * 0.90, r_l * 0.80, sides=8):
                         local_polys.append((f, char_rgb))
 
-            # (7) 头部朝向短线 (分段生成避免画家算法被球头侧面遮挡，清晰表示头的朝向)
-            h_fwd = A.get("look_dir", np.array([0.0, 0.0, 1.0], dtype=np.float64))
-            h_left = A.get("head_left", A.get("side_chest", A["side_L"]))
-            for seg_i in range(4):
-                r0_s = (0.122 + seg_i * 0.062) * sy
-                r1_s = (0.122 + (seg_i + 1) * 0.062) * sy
-                ls_i = J["head_center"] + h_fwd * r0_s
-                le_i = J["head_center"] + h_fwd * r1_s
-                for f in make_oriented_box_between(ls_i, le_i, h_left, 0.024 * sx, 0.024 * sy):
-                    local_polys.append((f, line_rgb))
+            # (7) 头部朝向短线 (分段生成避免画家算法被球头侧面遮挡，清晰表示头的朝向；若场景或角色设置 hide_head_dir_line / hide_face_markers 则跳过)
+            if not obj.get("hide_head_dir_line") and not obj.get("hide_face_markers") and not sc.get("hide_head_dir_line"):
+                h_fwd = A.get("look_dir", np.array([0.0, 0.0, 1.0], dtype=np.float64))
+                h_left = A.get("head_left", A.get("side_chest", A["side_L"]))
+                for seg_i in range(4):
+                    r0_s = (0.122 + seg_i * 0.062) * sy
+                    r1_s = (0.122 + (seg_i + 1) * 0.062) * sy
+                    ls_i = J["head_center"] + h_fwd * r0_s
+                    le_i = J["head_center"] + h_fwd * r1_s
+                    for f in make_oriented_box_between(ls_i, le_i, h_left, 0.024 * sx, 0.024 * sy):
+                        local_polys.append((f, line_rgb))
 
             sx_w, sy_w, sz_w = _get_char_scale_xyz(char_t)
             yaw = math.radians(float(char_t.get("rot", [0, 0, 0])[1]))
@@ -9209,7 +9210,7 @@ def render_single_frame(scene: Dict[str, Any], t: float, width: int = 960, heigh
                         visor_rgb = (int(clay_main[0] * 0.32), int(clay_main[1] * 0.32), int(clay_main[2] * 0.32))
                         for f in make_oriented_box_between(vc - up * vh * 0.5, vc + up * vh * 0.5, side, 0.17 * sx, 0.07 * sz):
                             polygons_world.append((f, visor_rgb))
-                    else:
+                    elif not obj.get("hide_face_markers"):
                         eye_rgb = (max(18, int(clay_main[0] * 0.28)), max(18, int(clay_main[1] * 0.28)), max(18, int(clay_main[2] * 0.28)))
                         nose_rgb = (max(30, int(clay_main[0] * 0.82)), max(30, int(clay_main[1] * 0.82)), max(30, int(clay_main[2] * 0.82)))
                         h_fwd = A.get("look_dir", np.array([0.0, 0.0, 1.0], dtype=np.float64))

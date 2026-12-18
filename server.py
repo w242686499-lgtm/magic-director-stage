@@ -66,7 +66,19 @@ PLUGINS_DIR = os.path.join(STATIC_DIR, "plugins")
 EXPORT_DIR = os.path.join(BASE_DIR, "exports")
 COMPARISON_DIR = os.path.join(EXPORT_DIR, "comparisons")
 REF_VIDEO_DIR = os.path.join(BASE_DIR, "ref_videos")
-PROJECTS_FILE = os.environ.get("DIRECTOR_PROJECTS_FILE") or os.path.join(BASE_DIR, "saved_projects.json")
+def _resolve_projects_file_for_port(port: int) -> str:
+    env_path = os.environ.get("DIRECTOR_PROJECTS_FILE")
+    if env_path:
+        return env_path
+    if port == 8765:
+        return os.path.join(BASE_DIR, "saved_projects.json")
+    if port == 8766:
+        return os.path.join(BASE_DIR, "saved_projects_ai.json")
+    return os.path.join(BASE_DIR, f"saved_projects_{port}.json")
+
+import sys as _sys
+_CLI_PORT = int(_sys.argv[1]) if (len(_sys.argv) > 1 and str(_sys.argv[1]).isdigit()) else 8765
+PROJECTS_FILE = _resolve_projects_file_for_port(_CLI_PORT)
 PROJECT_IO_LOCK = threading.RLock()
 _PROJECT_BANK_CACHE = {"mtime": -1.0, "bank": None, "json_bytes": None}
 os.makedirs(STATIC_DIR, exist_ok=True)

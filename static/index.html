@@ -2167,16 +2167,32 @@
       border-color:#60A5FA;
       color:#E0F2FE;
     }
-    /* 图2精简：右侧变换属性面板仅保留对象名称、单位切换与「尺寸(m/cm)」（宽X / 高Y / 深Z） */
+    /* 图2精简：右侧变换属性面板保留对象名称、单位切换、「位置(m/cm)」（X / Y / Z）与「尺寸(m/cm)」（宽X / 高Y / 深Z） */
     #bottomPropertyPanel #propTransformContextBar,
     #bottomPropertyPanel #propMixedStateHint,
     #bottomPropertyPanel #propCompactBindRow,
     #bottomPropertyPanel #propCharAnimPolicyRow,
-    #bottomPropertyPanel #propPosSectionRow,
     #bottomPropertyPanel #propDeltaSectionRow,
     #bottomPropertyPanel #propRotScaleSectionRow,
     #bottomPropertyPanel #propActualSizeText {
       display:none !important;
+    }
+    .prop-axis-lock-btn {
+      cursor:pointer;
+      user-select:none;
+      transition:background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .prop-axis-lock-btn:hover {
+      filter:brightness(1.22);
+    }
+    #propPosSectionRow .prop-axis-tag.prop-axis-lock-btn.axis-locked {
+      background:#EF4444 !important;
+      color:#FFFFFF !important;
+      border-right-color:#EF4444 !important;
+      font-weight:700;
+    }
+    #propPosSectionRow .prop-field.axis-locked-field {
+      border-color:#EF4444 !important;
     }
 
     /* 底部可折叠、可调高度时间轴 (默认 240px，内部轨道区自适应剩余高度滚动) */
@@ -4910,21 +4926,21 @@
           </select>
         </div>
 
-        <!-- XYZ 位置坐标（明确区分主对象位置 / 选区枢轴位置） -->
+        <!-- XYZ 位置坐标（Y=前后，Z=高度；点击 X/Y/Z 图标变红即锁定该轴） -->
         <div class="prop-section-row" id="propPosSectionRow">
-          <span class="prop-row-title" id="propPosRowTitle" title="移动选区枢轴或单个对象到指定世界位置">位置(m)</span>
+          <span class="prop-row-title" id="propPosRowTitle" title="移动选区枢轴或单个对象到指定世界位置（点击 X / Y / Z 图标变红可锁定该轴）">位置(m)</span>
           <div class="prop-xyz-grid">
-            <label class="prop-field" title="X 轴左右位置（多选时将选区枢轴移至此 X 并保持相对距离）">
-              <span class="prop-axis-tag axis-x">X</span>
+            <label class="prop-field" title="X 轴左右位置（点击 X 图标变红锁定左右位移）">
+              <span class="prop-axis-tag axis-x prop-axis-lock-btn" id="btnLockPosX" data-lock-axis="x" title="点击锁定 / 解锁 X 轴（左右）">X</span>
               <input type="number" class="prop-num-input" id="propPosX" step="0.1" value="0.00" />
             </label>
-            <label class="prop-field" title="Y 轴高度位置（多选时将选区枢轴移至此 Y 并保持高差）">
-              <span class="prop-axis-tag axis-y">Y</span>
-              <input type="number" class="prop-num-input" id="propPosY" step="0.1" value="0.00" />
-            </label>
-            <label class="prop-field" title="Z 轴前后位置（多选时将选区枢轴移至此 Z 并保持相对距离）">
-              <span class="prop-axis-tag axis-z">Z</span>
+            <label class="prop-field" title="Y 轴前后位置（点击 Y 图标变红锁定前后位移）">
+              <span class="prop-axis-tag axis-y prop-axis-lock-btn" id="btnLockPosY" data-lock-axis="z" title="点击锁定 / 解锁 Y 轴（前后）">Y</span>
               <input type="number" class="prop-num-input" id="propPosZ" step="0.1" value="0.00" />
+            </label>
+            <label class="prop-field" title="Z 轴高度位置（点击 Z 图标变红锁定高度，防止拖动时离地/穿地）">
+              <span class="prop-axis-tag axis-z prop-axis-lock-btn" id="btnLockPosZ" data-lock-axis="y" title="点击锁定 / 解锁 Z 轴（高度）">Z</span>
+              <input type="number" class="prop-num-input" id="propPosY" step="0.1" value="0.00" />
             </label>
           </div>
         </div>
@@ -5706,6 +5722,12 @@
       <span>自定义颜色…</span>
       <input type="color" id="objColorCtxCustomInput" value="#73A9D8" />
     </label>
+    <div id="objColorCtxCharActions" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
+      <button type="button" id="btnObjCtxTogglePawn" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid #353C46;background:#232831;color:#E7EBF0;font-size:12px;cursor:pointer;text-align:left;" title="在球头人偶与关节人偶之间切换当前选中人物">
+        <span id="btnObjCtxTogglePawnLabel">切换为球头人偶</span>
+        <span id="btnObjCtxTogglePawnBadge" style="font-size:10px;color:#5B9DFF;background:rgba(91,157,255,0.14);border:1px solid rgba(91,157,255,0.32);border-radius:4px;padding:1px 5px;white-space:nowrap;">关节</span>
+      </button>
+    </div>
   </div>
 
   <!-- Python 脚本查看与编辑弹窗 -->
@@ -18418,6 +18440,13 @@
             }
           }
 
+          // 2.5) 位置坐标轴锁定（点击面板 X/Y/Z 图标变红时，锁死对应世界轴位移）
+          if (dragMode === "translate" && bState.pivotStart && typeof posAxisLock === "object") {
+            if (posAxisLock.x) activeDragProxy.position.x = bState.pivotStart.x;
+            if (posAxisLock.y) activeDragProxy.position.y = bState.pivotStart.y;
+            if (posAxisLock.z) activeDragProxy.position.z = bState.pivotStart.z;
+          }
+
           // 3) 构造唯一公共世界变换增量矩阵 M_delta = M_proxy_now * M_proxy_start^-1
           const mProxyNow = new THREE.Matrix4().compose(
             activeDragProxy.position,
@@ -19846,6 +19875,10 @@
     const objColorCtxGridEl = document.getElementById("objColorCtxGrid");
     const objColorCtxTargetLabelEl = document.getElementById("objColorCtxTargetLabel");
     const objColorCtxCustomInputEl = document.getElementById("objColorCtxCustomInput");
+    const objColorCtxCharActionsEl = document.getElementById("objColorCtxCharActions");
+    const btnObjCtxTogglePawnEl = document.getElementById("btnObjCtxTogglePawn");
+    const btnObjCtxTogglePawnLabelEl = document.getElementById("btnObjCtxTogglePawnLabel");
+    const btnObjCtxTogglePawnBadgeEl = document.getElementById("btnObjCtxTogglePawnBadge");
 
     function hideObjColorContextMenu() {
       if (objColorCtxMenuEl) objColorCtxMenuEl.classList.remove("open");
@@ -19881,14 +19914,77 @@
         objColorCtxCustomInputEl.value = curColor;
       }
 
+      const selectedChars = targetIds
+        .map((id) => sceneData.objects.find((o) => o.id === id))
+        .filter((o) => o && o.type === "character");
+      const hasChar = selectedChars.length > 0;
+      if (objColorCtxCharActionsEl) {
+        objColorCtxCharActionsEl.style.display = hasChar ? "block" : "none";
+      }
+      if (hasChar) {
+        const refChar = primaryObj.type === "character" ? primaryObj : selectedChars[0];
+        const isPawnNow = (refChar.body_style || globalCharBodyStyle) === "pawn";
+        if (btnObjCtxTogglePawnLabelEl) {
+          btnObjCtxTogglePawnLabelEl.textContent = isPawnNow ? "切换为关节人偶" : "切换为球头人偶";
+        }
+        if (btnObjCtxTogglePawnBadgeEl) {
+          btnObjCtxTogglePawnBadgeEl.textContent = isPawnNow ? "当前:球头" : "当前:关节";
+        }
+      }
+
       const menuW = 196;
-      const menuH = 148;
+      const menuH = hasChar ? 196 : 148;
       const px = Math.max(8, Math.min(window.innerWidth - menuW - 8, Math.round(clientX + 6)));
       const py = Math.max(8, Math.min(window.innerHeight - menuH - 8, Math.round(clientY + 6)));
       objColorCtxMenuEl.style.left = `${px}px`;
       objColorCtxMenuEl.style.top = `${py}px`;
       objColorCtxMenuEl.classList.add("open");
       return true;
+    }
+
+    btnObjCtxTogglePawnEl?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (!sceneData) return;
+      syncSelectedSetFromPrimary();
+      const targetIds = [...selectedObjIds].filter((id) => id && !String(id).startsWith("__"));
+      const selectedChars = targetIds
+        .map((id) => sceneData.objects.find((o) => o.id === id))
+        .filter((o) => o && o.type === "character" && !isObjectLocked(o));
+      if (selectedChars.length === 0) {
+        hideObjColorContextMenu();
+        return;
+      }
+      const primaryObj = sceneData.objects.find((o) => o.id === selectedObjId);
+      const refChar = (primaryObj && primaryObj.type === "character") ? primaryObj : selectedChars[0];
+      const isPawnNow = (refChar.body_style || globalCharBodyStyle) === "pawn";
+      const nextStyle = isPawnNow ? "mannequin" : "pawn";
+      pushUndoSnapshot(`右键切换为${nextStyle === "pawn" ? "球头人偶" : "关节人偶"}`);
+      selectedChars.forEach((c) => {
+        c.body_style = nextStyle;
+      });
+      if (nextStyle === "pawn" && interactionMode === "ik") {
+        setInteractionMode("object");
+      }
+      rebuildThreeScene();
+      renderSceneOutliner();
+      if (typeof updatePropertyInspectorUI === "function") updatePropertyInspectorUI();
+      syncPythonCodeFromScene();
+      hideObjColorContextMenu();
+      const names = selectedChars.length === 1 ? `【${selectedChars[0].name}】` : `${selectedChars.length} 个人物`;
+      logStatus(`🧍 已将 ${names} 切换为：${nextStyle === "pawn" ? "球头人偶" : "关节人偶"}`);
+    });
+
+    // 独立 AI 白模预演实例（非 8765 端口）自动显示醒目标签，避免与主台 8765 混淆
+    if (window.location.port && window.location.port !== "8765") {
+      document.title = `[AI 独立台 :${window.location.port}] ${document.title}`;
+      const brandEl = document.querySelector(".brand");
+      if (brandEl && !document.getElementById("isolatedPortBadge")) {
+        const badge = document.createElement("span");
+        badge.id = "isolatedPortBadge";
+        badge.textContent = `AI 独立台 :${window.location.port}`;
+        badge.style.cssText = "margin-left:6px;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;color:#FBBF24;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);";
+        brandEl.appendChild(badge);
+      }
     }
 
     objColorCtxMenuEl?.addEventListener("pointerdown", (e) => e.stopPropagation());
@@ -34082,6 +34178,44 @@
     const propPosX = document.getElementById("propPosX");
     const propPosY = document.getElementById("propPosY");
     const propPosZ = document.getElementById("propPosZ");
+    // 位置坐标轴锁定状态（世界轴：x=左右, y=高度[面板显示Z], z=前后[面板显示Y]）
+    const posAxisLock = { x: false, y: false, z: false };
+    function syncPosAxisLockUI() {
+      const mapping = [
+        { btnId: "btnLockPosX", axis: "x", inp: propPosX, label: "X(左右)" },
+        { btnId: "btnLockPosY", axis: "z", inp: propPosZ, label: "Y(前后)" },
+        { btnId: "btnLockPosZ", axis: "y", inp: propPosY, label: "Z(高度)" },
+      ];
+      mapping.forEach(({ btnId, axis, inp, label }) => {
+        const locked = Boolean(posAxisLock[axis]);
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          btn.classList.toggle("axis-locked", locked);
+          btn.title = locked ? `已锁定 ${label} 轴（点击解锁）` : `点击锁定 ${label} 轴`;
+          btn.closest(".prop-field")?.classList.toggle("axis-locked-field", locked);
+        }
+        if (inp) {
+          if (locked) inp.disabled = true;
+          inp.style.opacity = locked ? "0.55" : "1";
+        }
+      });
+    }
+    ["btnLockPosX", "btnLockPosY", "btnLockPosZ"].forEach((btnId) => {
+      const btn = document.getElementById(btnId);
+      btn?.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const axis = btn.getAttribute("data-lock-axis");
+        if (!axis || !(axis in posAxisLock)) return;
+        posAxisLock[axis] = !posAxisLock[axis];
+        syncPosAxisLockUI();
+        if (!posAxisLock[axis] && typeof updatePropertyInspectorUI === "function") {
+          updatePropertyInspectorUI();
+        }
+        const labelMap = { x: "X 轴（左右）", z: "Y 轴（前后）", y: "Z 轴（高度）" };
+        logStatus(posAxisLock[axis] ? `🔒 已锁定 ${labelMap[axis]}` : `🔓 已解锁 ${labelMap[axis]}`);
+      });
+    });
     const propSizeX = document.getElementById("propSizeX");
     const propSizeZ = document.getElementById("propSizeZ");
     const propSizeY = document.getElementById("propSizeY");
@@ -34480,6 +34614,7 @@
         setInputValIfIdle(propScaleUniform, 1.0, 2);
         if (propDualUnitText) propDualUnitText.textContent = formatDualSizeText(szArr[0], szArr[2], szArr[1]);
       }
+      if (typeof syncPosAxisLockUI === "function") syncPosAxisLockUI();
     }
 
     function applyPropertyPanelPositionChange() {
